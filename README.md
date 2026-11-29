@@ -19,7 +19,7 @@
 <p align="center"><b><a href="#download">Download</a></b> · <a href="https://fetterbr61.github.io/Kuraya/">Website</a> · <a href="HOW_KURAYA_WORKS.txt">User guide</a> · <a href="https://fetterbr61.github.io/Kuraya/buttons.html">What every button does</a><br>
 <a href="https://fetterbr61.github.io/Kuraya/troubleshooting.html">Troubleshooting</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/NEXT_VERSION.md">Issues corrected for next release</a> · <a href="docs/PACKAGES.md">Packages used</a> · <a href="https://github.com/Fetterbr61/Kuraya/issues">Report a problem</a></p>
 
-**Kuraya is a free Windows app that organises, subtitles and plays your own JAV collection.**
+**Kuraya is a free JAV movie manager for Windows: an organizer and scraper that sorts, subtitles and plays your own JAV collection.**
 
 > **Do you use Kuraya? Tell us what you think. It takes 2 minutes.** [Give feedback](https://github.com/Fetterbr61/Kuraya/issues/new?template=feedback.yml) · [Report a bug](https://github.com/Fetterbr61/Kuraya/issues/new?template=bug.yml) · [Ask or talk](https://github.com/Fetterbr61/Kuraya/discussions)
 
