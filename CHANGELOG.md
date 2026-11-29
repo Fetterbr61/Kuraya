@@ -17,6 +17,108 @@ repository.
 
 ---
 
+## [2.0.7-beta.1] — 2026-11-29
+
+- Warashi has been down for weeks. Kuraya now checks it once a day (every 6 hours while it is down) and skips it everywhere while it does not answer, instead of trying it for every actress and movie. It is used again by itself as soon as it answers. (#2282)
+- Japan Femdom now finds movies whose page address does not hold the movie code, by the file name written on the page (for example JGW-4873 and JP_old8). A code with a hyphen is searched with a space, because the site's search read the hyphen as 'not'. A code that only says 'volume 46' is never matched to another series' volume 46. (#2281)
+- Everything Kuraya opens on the web now goes to Edge, where its browser helper lives: help pages, movie pages, search pages and the helper itself. Your default browser is left for your own browsing. Folders, video files and magnet links open as before. (#2280)
+- A movie named by its title (for example Asian_femdom_Queens_Real_Live_2) was not found on Japan Femdom, although the site has it as 'vol. 2'. The scraper now compares only letters and numbers and ignores 'vol'. (#2279)
+- The scraper no longer says a movie is 'available on JavHard.net' when that site only repeated the search words. (#2279)
+- A page you opened yourself could land in the window the browser helper uses for websites, and the helper closed it within a minute. It now only closes pages it opened itself. Reload the helper in the browser's extension page to get the fix. (#2278)
+- The Android build files are updated to what the current Flutter needs (Gradle 9.5.0, Android Gradle Plugin 9.3.1, built-in Kotlin). Nothing changes for the Windows app. (#2277)
+- Two files like pg21a and pg21b are now seen as the two parts of one movie, also without a hyphen in the name. The automatic Pre-Inbox run keeps such parts in the Pre-Inbox, so you get the merge offer when you open it. Before, they went to the Inbox as two separate movies. (#2276)
+- Pre-Inbox and scraping always go before background subtitles. Two holes let a background transcription start just after Pre-Inbox began, and Pre-Inbox then waited minutes for it. Background subtitle work now waits before every graphics-card job, and Pre-Inbox never waits for a background picture check. (#2275)
+- MissAV moved its pictures to a new server, so series cards, tag and genre searches, New Releases and covers from MissAV were empty. They find the pictures on the new server again. (#2274)
+- On the series cards in the scraper, a movie you already own now shows the fanart from its own folder. Before, it waited for a picture from the website and stayed empty when the site gave none. (#2273)
+- JavGuru gave every movie an empty cover: the site moved its images to a new server. The scraper, the cover pictures, New Releases and the remote now find covers on the new server again. Title, genres and actors were not affected. (#2272)
+- Kuraya is now built with Flutter 3.50.1. The tray icon package and its native helper are updated to the versions that work with it. Nothing should change in how it looks or works. (#2270)
+- Packages updated: `cnativeapi` 0.5.10 → 0.6.2, `nativeapi` 0.5.10 → 0.6.2, `nativeapi_flutter` 0.5.10 → 0.6.2, `tray_manager` 0.8.3 → 0.9.1.
+- New movies that Pre-Inbox moves to the Inbox are put on the Inbox scrape list at once. Before, they could wait up to 5 minutes while a helper program ran, and the log said a scrape was starting when none started. Nothing starts a scrape by itself; you still press Scrape. (#2269)
+- Small updates of packages Kuraya is built with. Nothing changes in how it looks or works. (#2268)
+- Packages updated: `dbus` 0.8.0 → 0.8.1.
+- The file and folder picker package is updated (file_picker 13.4.1). Nothing changes in how it looks or works. (#2267)
+- Packages updated: `file_picker` 13.3.3 → 13.4.1.
+- When the graphics card can not read a video (some 10-bit, 4:2:2 or MJPEG files), the converter tries it once more with the processor reading it, and the log says why. Before, the file failed. (#2266)
+- When Kuraya was closed in an unusual way (its window killed, a crash, the power went off), the next start writes that in the log. (#2263)
+
+## [2.0.6-beta.20] — 2026-11-28 — A site that is down is skipped
+
+- Warashi has been down for weeks. Kuraya now checks it once a day (every 6 hours while it is down) and skips it everywhere while it does not answer, instead of trying it for every actress and movie. It is used again by itself as soon as it answers. (#2282)
+
+## [2.0.6-beta.19] — 2026-11-28 — More movies found on Japan Femdom
+
+- Japan Femdom now finds movies whose page address does not hold the movie code, by the file name written on the page (for example JGW-4873 and JP_old8). A code with a hyphen is searched with a space, because the site's search read the hyphen as 'not'. A code that only says 'volume 46' is never matched to another series' volume 46. (#2281)
+
+## [2.0.6-beta.18] — 2026-11-28 — Edge no longer has to be your default browser
+
+- Everything Kuraya opens on the web now goes to Edge, where its browser helper lives: help pages, movie pages, search pages and the helper itself. Your default browser is left for your own browsing. Folders, video files and magnet links open as before. (#2280)
+
+## [2.0.6-beta.17] — 2026-11-28 — Movies named by title are found on Japan Femdom
+
+- A movie named by its title (for example Asian_femdom_Queens_Real_Live_2) was not found on Japan Femdom, although the site has it as 'vol. 2'. The scraper now compares only letters and numbers and ignores 'vol'. (#2279)
+- The scraper no longer says a movie is 'available on JavHard.net' when that site only repeated the search words. (#2279)
+
+## [2.0.6-beta.16] — 2026-11-28 — The browser helper no longer closes your own tabs
+
+- A page you opened yourself could land in the window the browser helper uses for websites, and the helper closed it within a minute. It now only closes pages it opened itself. Reload the helper in the browser's extension page to get the fix. (#2278)
+
+## [2.0.6-beta.15] — 2026-11-28 — Newer Android build tools
+
+- The Android build files are updated to what the current Flutter needs (Gradle 9.5.0, Android Gradle Plugin 9.3.1, built-in Kotlin). Nothing changes for the Windows app. (#2277)
+
+## [2.0.6-beta.14] — 2026-11-28 — Movies in two parts are offered for merging
+
+- Two files like pg21a and pg21b are now seen as the two parts of one movie, also without a hyphen in the name. The automatic Pre-Inbox run keeps such parts in the Pre-Inbox, so you get the merge offer when you open it. Before, they went to the Inbox as two separate movies. (#2276)
+
+## [2.0.6-beta.13] — 2026-11-26 — Pre-Inbox comes first again
+
+- Pre-Inbox and scraping always go before background subtitles. Two holes let a background transcription start just after Pre-Inbox began, and Pre-Inbox then waited minutes for it. Background subtitle work now waits before every graphics-card job, and Pre-Inbox never waits for a background picture check. (#2275)
+
+## [2.0.6-beta.12] — 2026-11-26 — MissAV pictures are back
+
+- MissAV moved its pictures to a new server, so series cards, tag and genre searches, New Releases and covers from MissAV were empty. They find the pictures on the new server again. (#2274)
+
+## [2.0.6-beta.11] — 2026-11-26 — Series cards show your own fanart
+
+- On the series cards in the scraper, a movie you already own now shows the fanart from its own folder. Before, it waited for a picture from the website and stayed empty when the site gave none. (#2273)
+
+## [2.0.6-beta.10] — 2026-11-26 — JavGuru covers are back
+
+- JavGuru gave every movie an empty cover: the site moved its images to a new server. The scraper, the cover pictures, New Releases and the remote now find covers on the new server again. Title, genres and actors were not affected. (#2272)
+
+## [2.0.6-beta.9] — 2026-11-25 — Built with Flutter 3.50.1
+
+- Kuraya is now built with Flutter 3.50.1. The tray icon package and its native helper are updated to the versions that work with it. Nothing should change in how it looks or works. (#2270)
+- Packages updated: `cnativeapi` 0.5.10 → 0.6.2, `nativeapi` 0.5.10 → 0.6.2, `nativeapi_flutter` 0.5.10 → 0.6.2, `tray_manager` 0.8.3 → 0.9.1.
+
+## [2.0.6-beta.8] — 2026-11-25 — No more held Inbox list
+
+- New movies that Pre-Inbox moves to the Inbox are put on the Inbox scrape list at once. Before, they could wait up to 5 minutes while a helper program ran, and the log said a scrape was starting when none started. Nothing starts a scrape by itself; you still press Scrape. (#2269)
+
+## [2.0.6-beta.7] — 2026-11-25 — Small package updates
+
+- Small updates of packages Kuraya is built with. Nothing changes in how it looks or works. (#2268)
+- Packages updated: `dbus` 0.8.0 → 0.8.1.
+
+## [2.0.6-beta.6] — 2026-11-24 — File picker update
+
+- The file and folder picker package is updated (file_picker 13.4.1). Nothing changes in how it looks or works. (#2267)
+- Packages updated: `file_picker` 13.3.3 → 13.4.1.
+
+## [2.0.6-beta.5] — 2026-11-24 — Converting files the graphics card can not read
+
+- When the graphics card can not read a video (some 10-bit, 4:2:2 or MJPEG files), the converter tries it once more with the processor reading it, and the log says why. Before, the file failed. (#2266)
+
+## [2.0.6-beta.4] — 2026-11-22 — The ImgBB key comes from Settings
+
+
+## [2.0.6-beta.3] — 2026-11-21 — The log says how Kuraya last closed
+
+- When Kuraya was closed in an unusual way (its window killed, a crash, the power went off), the next start writes that in the log. (#2263)
+
+## [2.0.6-beta.2] — 2026-11-21 — Stricter checks for the code
+
+
 ## [2.0.6-beta.1] — 2026-11-21 — Security update for the Remote, and better subtitles
 
 ### After you update: do this once, or the Remote can not connect

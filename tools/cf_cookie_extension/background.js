@@ -437,6 +437,15 @@ async function sweepMarkedTabsEverywhere() {
   } catch (e) { log('[sweepMarkedTabs]', 'ERROR', String(e)); }
 }
 
+// #2278 the user's own tab (a local status page) kept disappearing. A page the user
+// opens can land in the relay window (it is a normal browser window), and sweepRelayTabs closed EVERY
+// untracked tab there. A tab is OURS only when it carries the marker or is our own blank start tab;
+// anything else is the user's and is never closed (logged once).
+function isOurTab(t) {
+  const u = String(t.url || t.pendingUrl || '');
+  return u.indexOf(KMARK) !== -1 || u === 'about:blank';
+}
+const foreignTabsSeen = new Set(); // #2278 log a foreign tab once, not every minute
 // #2006 the relay window is created with an about:blank tab; remove it once a real tab exists
 function dropBlankTab() {
   const id = relayBlankTabId; relayBlankTabId = null;
@@ -482,6 +491,13 @@ async function sweepRelayTabs() {
     const removedDetail = [];
     for (const t of tabs) {
       if (keep.has(t.id)) continue;
+      if (!isOurTab(t)) { // #2278 the user's own tab in our window: leave it alone
+        if (!foreignTabsSeen.has(t.id)) {
+          foreignTabsSeen.add(t.id);
+          log('[sweepRelayTabs]', '#2278 left alone (not opened by Kuraya):', `tab${t.id}(${t.url || t.pendingUrl || 'no-url'})`);
+        }
+        continue;
+      }
       removedDetail.push(`tab${t.id}(${t.url || 'no-url'})`);
       try { await chrome.tabs.remove(t.id); removed++; } catch (e) {}
     }
