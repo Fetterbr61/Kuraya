@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuraya - the JAV library that runs itself</title>
-<meta name="description" content="Kuraya is a free Windows app that organises your Japanese adult movie (JAV) collection: it recognises films by the DVD-ID in the file name, fetches covers and metadata from several sources, files everything into clean folders, finds duplicates and makes English subtitles from the audio.">
+<meta name="description" content="Kuraya is a free Windows app that organises your Japanese adult movie (JAV) collection: it recognises films by the DVD-ID in the file name (or imports them by title), fetches covers and metadata from several sources, files everything into clean folders, finds duplicates and makes English subtitles from the audio.">
 <meta name="keywords" content="JAV organizer, JAV scraper, JAV library manager, JAVLibrary, DVD-ID, JAV subtitles, Whisper subtitles, media manager, movie organizer">
 <meta name="rating" content="adult">
 <meta property="og:title" content="Kuraya - the JAV library that runs itself">
@@ -56,15 +56,15 @@ footer a{color:var(--muted)}
 <p class="sub">Three apps, one library. The <b>main app</b> runs on your Windows PC, where you manage your collection. The two <b>remote apps</b> stream your movies to your other devices. You always need the main app; the remotes are optional.</p>
 
 <div class="grid dl">
-  <div class="card"><h3>🖥️ Kuraya <span class="badge">main app</span></h3><p>Runs on your Windows 10/11 PC. For movies that have a DVD-ID in the file name, it fetches covers and info, sorts them into folders, finds duplicates and makes English subtitles. It also plays your movies. <b>Start here.</b></p><p><a class="btn" href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.7-beta.1/Kuraya-Setup-2.0.7-beta.1.exe">Download installer</a></p><p class="note">or the <a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.7-beta.1/Kuraya-2.0.7-beta.1-win64.zip">portable zip</a> (no install)</p></div>
-  <div class="card"><h3>📱 Kuraya Remote <span class="badge">Android</span></h3><p>Streams your movies from the PC to your phone or tablet over your home network. Favourites and flags sync back to the PC.</p><p><a class="btn" href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.7-beta.1/Kuraya-Remote-2.0.7-beta.1.apk">Download Android app</a></p><p class="note">APK file, install it from your Downloads</p></div>
-  <div class="card"><h3>💻 Kuraya Remote <span class="badge">Windows</span></h3><p>The same remote for a laptop or a second PC. Unzip it anywhere and start <b>Kuraya_Remote.exe</b>. Nothing to install.</p><p><a class="btn" href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.7-beta.1/Kuraya-Remote-2.0.7-beta.1-win64.zip">Download Windows remote</a></p><p class="note">zip file, keep the folder together</p></div>
+  <div class="card"><h3>🖥️ Kuraya <span class="badge">main app</span></h3><p>Runs on your Windows 10/11 PC. For movies that have a DVD-ID in the file name, it fetches covers and info, sorts them into folders, finds duplicates and makes English subtitles. It also plays your movies. <b>Start here.</b></p><p><a class="btn" href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.1/Kuraya-Setup-2.0.8-beta.1.exe">Download installer</a></p><p class="note">or the <a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.1/Kuraya-2.0.8-beta.1-win64.zip">portable zip</a> (no install)</p></div>
+  <div class="card"><h3>📱 Kuraya Remote <span class="badge">Android</span></h3><p>Streams your movies from the PC to your phone or tablet over your home network. Favourites and flags sync back to the PC.</p><p><a class="btn" href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.1/Kuraya-Remote-2.0.8-beta.1.apk">Download Android app</a></p><p class="note">APK file, install it from your Downloads</p></div>
+  <div class="card"><h3>💻 Kuraya Remote <span class="badge">Windows</span></h3><p>The same remote for a laptop or a second PC. Unzip it anywhere and start <b>Kuraya_Remote.exe</b>. Nothing to install.</p><p><a class="btn" href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.1/Kuraya-Remote-2.0.8-beta.1-win64.zip">Download Windows remote</a></p><p class="note">zip file, keep the folder together</p></div>
 </div>
 <p class="sub">Not sure which one? Install the main app first. The PC must be on with Kuraya running when you use a remote. Windows may ask about an unknown publisher: choose <i>More info</i>, then <i>Run anyway</i>. <a href="https://github.com/Fetterbr61/Kuraya/releases">All files</a></p>
 
 <h2 id="pair">Pair the Remote (once)</h2>
 <p class="sub">Kuraya answers only devices that you paired. Do this one time for each phone, tablet or laptop.</p>
-<p>&#127916; <a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.7-beta.1/Kuraya-Pair-the-Remote.mp4">Watch it in 39 seconds</a></p>
+<p>&#127916; <a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.1/Kuraya-Pair-the-Remote.mp4">Watch it in 39 seconds</a></p>
 <ol>
 <li>Install <b>Kuraya</b> on the PC and the <b>Remote</b> from the same release. An older Remote can not connect.</li>
 <li>On the PC: <b>Settings &gt; Network &gt; Kuraya Remote &gt; Pair a device</b>. Kuraya shows a 6-digit code for 2 minutes.</li>
@@ -92,9 +92,9 @@ footer a{color:var(--muted)}
 <p class="sub">Kuraya takes over the repetitive work, for every movie that has a DVD-ID in the file name.</p>
 
 <div class="grid">
-  <div class="card"><h3>🧠 It knows the films it can identify</h3><p>Reads the DVD-ID from even messy file names (it must be in the name) and asks several movie databases at once: cover, title, cast, studio and genres. Pick the best result or let it run automatically.</p></div>
+  <div class="card"><h3>🧠 It knows the films it can identify</h3><p>Reads the DVD-ID from even messy file names and asks several movie databases at once: cover, title, cast, studio and genres. Pick the best result or let it run automatically.</p></div>
   <div class="card"><h3>🗂️ Files it like a librarian</h3><p>Studio, then genres, then the film, in clean folders that also make sense in Explorer, always under Windows' 255-character path limit.</p></div>
-  <div class="card"><h3>🈶 English subtitles from the audio</h3><p>Transcribes the Japanese speech on your own graphics card with Whisper and turns it into English. Free and private: the translation runs on your own PC with local AI (Ollama).</p></div>
+  <div class="card"><h3>🈶 English subtitles from the audio</h3><p>Transcribes the Japanese speech on your own graphics card with Whisper and turns it into English. Free and private without a key: the English is made on your own PC (local AI, Ollama). With your own DeepSeek key the English is better, and the text is sent to DeepSeek.</p></div>
   <div class="card"><h3>🎭 Knows the cast</h3><p>An actress database with photos and bios from several sources, duplicates removed and aliases understood. An optional face check keeps only photos of the right person.</p></div>
   <div class="card"><h3>🔁 Finds duplicates</h3><p>The same film on three drives? Kuraya finds copies by DVD-ID, file content and even sound, and keeps the best one.</p></div>
   <div class="card"><h3>🩺 Keeps itself healthy</h3><p>A background guard finds missing covers, broken files and leftovers. Nothing is deleted without asking, and removed files go to a quarantine first.</p></div>
@@ -104,8 +104,8 @@ footer a{color:var(--muted)}
 </div>
 
 <div class="card" style="border-color:var(--accent);margin:0 0 28px">
-  <h3>⚠️ Every movie needs its DVD-ID in the file name</h3>
-  <p>Kuraya recognises a movie only by its DVD-ID (the product code, for example <b>ABP-112</b> or <b>SONE-804</b>). A file with a normal text name, such as <i>My Holiday Video.mp4</i>, is <b>not recognised</b>: it is not scraped, not filed and not matched against what you already own. Put the DVD-ID in the file name and scan again. Put your movies loose, not in a folder, into the Pre-Inbox or the Inbox, new ones and also ones you already have in folders: Kuraya makes the folder itself. Site tags and suffixes in the name are fine (<i>[HD]SONE-804-C.mkv</i>).</p>
+  <h3>⚠️ Best: the DVD-ID in the file name</h3>
+  <p>With the DVD-ID (the product code, for example <b>ABP-112</b> or <b>SONE-804</b>) Kuraya finds the movie on the movie sites and fills in its cover, title, cast, studio and genres. A movie without one, such as <i>My Holiday Video.mp4</i>, can be imported by its title: <b>Media Tools &gt; Import folder (no DVD-ID)</b>. It gets its own folder, its file name as the title and a cover picture from the movie, but no data from the movie sites. Kuraya can search Japan Femdom for the title; you pick the result. Put your movies loose, not in a folder, into the Pre-Inbox or the Inbox, new ones and also ones you already have in folders: Kuraya makes the folder itself. Site tags and suffixes in the name are fine (<i>[HD]SONE-804-C.mkv</i>).</p>
 </div>
 
 <div class="testers">

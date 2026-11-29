@@ -52,14 +52,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <details><summary><b>Welcome</b> (4)</summary><table>
 <tr><td><b>IconButton [icon: close]</b></td><td>(text is passed in from elsewhere - see the code)</td></tr>
 <tr><td><b>Not now</b></td><td>Not now: closes this window. It is only shown once and will not come back.</td></tr>
-<tr><td><b>Visit the $name page</b></td><td>Opens the Kuraya website in your browser: the guide, troubleshooting and news.</td></tr>
-<tr><td><b>ElevatedButton.icon - &quot;Share feedback&quot; [icon: chat_bubble_outline]</b></td><td>Opens the {...} feedback page on GitHub in your browser, where you can write what you think. {...}Nothing is sent from this window.</td></tr>
+<tr><td><b>Visit the $name page</b></td><td>Opens the Kuraya website in Edge: the guide, troubleshooting and news.</td></tr>
+<tr><td><b>ElevatedButton.icon - &quot;Share feedback&quot; [icon: chat_bubble_outline]</b></td><td>Opens the {...} feedback page on GitHub in Edge, where you can write what you think. {...}Nothing is sent from this window.</td></tr>
 </table></details>
 <details><summary><b>Empty library</b> (4)</summary><table>
 <tr><td><b>IconButton [icon: close]</b></td><td>Close</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Process Inbox&quot; [icon: inbox]</b></td><td>Process the movies waiting in your inbox folder.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Open Setup&quot; [icon: settings_suggest]</b></td><td>Open the setup wizard to choose your library and inbox folders.</td></tr>
-<tr><td><b>OutlinedButton.icon - &quot;Scan library&quot; [icon: refresh]</b></td><td>Look through your library folders again and add any movies that are missing from the app. Needs a library folder to be set first. ######################################################################## # Controls that deliberately have no tooltip ######################################################################## lib/main.dart:910 drag handle only; the chip inside has the tooltip (it says it can be dragged) lib/main.dart:992 drag handle only; the task console button inside has the tooltip lib/services/core/movie_context_menu.dart:2525 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2531 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2542 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/ui/screens/media_player_screen.dart:2501 a SnackBarAction takes no tooltip; the bar text explains it lib/ui/screens/tube_video_player_screen.dart:1052 the whole video surface (tap = show controls, drag = volume / brightness / seek). A tooltip here would pop up over the playing video. lib/ui/screens/tube_video_player_screen.dart:1585 only stops a tap on the open settings panel from reaching the video behind it; the panel&#x27;s own buttons have tooltips. lib/ui/widgets/cascading_menu.dart:72 the row&#x27;s own child already carries its tooltip (built by _buildMenuItem) SnackBar action buttons (&quot;Open&quot;, &quot;RESCUE&quot;, ...) part of a message, not a screen control</td></tr>
+<tr><td><b>OutlinedButton.icon - &quot;Scan library&quot; [icon: refresh]</b></td><td>Look through your library folders again and add any movies that are missing from the app. Needs a library folder to be set first. ######################################################################## # Controls that deliberately have no tooltip ######################################################################## lib/main.dart:933 drag handle only; the chip inside has the tooltip (it says it can be dragged) lib/main.dart:1015 drag handle only; the task console button inside has the tooltip lib/services/core/movie_context_menu.dart:2525 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2531 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2542 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/ui/screens/media_player_screen.dart:2505 a SnackBarAction takes no tooltip; the bar text explains it lib/ui/screens/tube_video_player_screen.dart:1053 the whole video surface (tap = show controls, drag = volume / brightness / seek). A tooltip here would pop up over the playing video. lib/ui/screens/tube_video_player_screen.dart:1586 only stops a tap on the open settings panel from reaching the video behind it; the panel&#x27;s own buttons have tooltips. lib/ui/widgets/cascading_menu.dart:72 the row&#x27;s own child already carries its tooltip (built by _buildMenuItem) SnackBar action buttons (&quot;Open&quot;, &quot;RESCUE&quot;, ...) part of a message, not a screen control</td></tr>
 </table></details>
 <details><summary><b>Closing Kuraya and paused scrapes</b> (4)</summary><table>
 <tr><td><b>No</b></td><td>Keep the app open.</td></tr>
@@ -74,7 +74,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 </table></details>
 <h2 id="ch2">2. The main screen</h2><p class="sub">The movie grid, the toolbar, the search box, the log and the background jobs.</p>
 <details><summary><b>Main screen and toolbar</b> (72)</summary><table>
-<tr><td><b>TextButton.icon - &quot;Project page&quot; [icon: public]</b></td><td>Open the {...} project page in your browser.</td></tr>
+<tr><td><b>TextButton.icon - &quot;Project page&quot; [icon: public]</b></td><td>Open the {...} project page in Edge.</td></tr>
 <tr><td><b>IconButton [icon: remove]</b></td><td>Minimize — scan keeps running in background</td></tr>
 <tr><td><b>From the whole current view</b></td><td>Where the movies are taken from.</td></tr>
 <tr><td><b>GB</b></td><td>Count the amount in GB or in number of movies.</td></tr>
@@ -314,7 +314,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>ElevatedButton.icon - &quot;Delete&quot; [icon: delete]</b></td><td>Delete this image file from the movie folder (you are asked to confirm first).</td></tr>
 <tr><td><b>Cancel</b></td><td>Close this window without saving.</td></tr>
 <tr><td><b>Reset</b></td><td>[state] - Throw away your changes and load the saved details again. - There are no changes to reset.</td></tr>
-<tr><td><b>ElevatedButton.icon - &quot;Save &amp; Auto-Rename&quot; [icon: save]</b></td><td>Save your changes to the movie&#x27;s details file and rename the folder and files to match.</td></tr>
+<tr><td><b>ElevatedButton.icon - &quot;Save &amp; Auto-Rename&quot; [icon: save]</b></td><td>Save your changes to the movie&#x27;s details file and rename the folder and files to match. A movie imported by its title keeps its folder and file names.</td></tr>
 <tr><td><b>Cancel</b></td><td>Close this question and keep the image.</td></tr>
 <tr><td><b>Delete</b></td><td>Yes, delete the image file.</td></tr>
 <tr><td><b>OK</b></td><td>Close this message.</td></tr>
@@ -475,7 +475,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>All</b></td><td>[state] - The scrapers are chosen automatically while Auto is on. - Tick all the scrapers.</td></tr>
 <tr><td><b>None</b></td><td>[state] - The scrapers are chosen automatically while Auto is on. - Untick all the scrapers.</td></tr>
 <tr><td><b>P$priority</b></td><td>[state] - The scrapers are chosen automatically while Auto is on. - Leave this scraper out of the run. - Use this scraper in the run.</td></tr>
-<tr><td><b>InkWell [icon: open_in_new]</b></td><td>Open the {...} website in your browser, for example when its tab disappeared or the site wants a check.</td></tr>
+<tr><td><b>InkWell [icon: open_in_new]</b></td><td>Open the {...} website in Edge, for example when its tab disappeared or the site wants a check.</td></tr>
 <tr><td><b>🔓 Uncensored + English Subtitle Mode</b></td><td>Switch the mode that only looks for uncensored and English-subtitled versions of the movies you own. This mode is always manual.</td></tr>
 <tr><td><b>🔄 Force Recheck Already-Searched</b></td><td>Search again even for the movies that were already searched for an uncensored version.</td></tr>
 <tr><td><b>✕</b></td><td>Close this window without saving anything.</td></tr>
@@ -579,7 +579,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>FilledButton.icon - &quot;Change order&quot; [icon: swap_vert]</b></td><td>Open one small window where you drag the scrapers into the order you want. The position is the number, so no number is used twice.</td></tr>
 <tr><td><b>${i + 1}  ${ScraperPriority.nameOf(s.ranked[i])}</b></td><td>{...} is number {...}.</td></tr>
 <tr><td><b>off  ${ScraperPriority.nameOf(e)}</b></td><td>{...} is off (last resort only).</td></tr>
-<tr><td><b>IconButton [icon: open_in_new]</b></td><td>Open the {...} website in your browser, for example when its tab disappeared or the site wants a check.</td></tr>
+<tr><td><b>IconButton [icon: open_in_new]</b></td><td>Open the {...} website in Edge, for example when its tab disappeared or the site wants a check.</td></tr>
 <tr><td><b>IconButton [icon: visibility_off]</b></td><td>Turn this scraper off. It moves to the off list and is only a last resort.</td></tr>
 <tr><td><b>ActionChip</b></td><td>Turn {...} on again, last in the order.</td></tr>
 <tr><td><b>Cancel</b></td><td>Close without changing anything.</td></tr>
@@ -648,7 +648,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Close</b></td><td>Close the genre search window.</td></tr>
 <tr><td><b>GestureDetector</b></td><td>Show or hide results from this source.</td></tr>
 <tr><td><b>UNCENSORED</b></td><td>Select or deselect this movie for the group actions at the bottom.</td></tr>
-<tr><td><b>GestureDetector [icon: open_in_browser]</b></td><td>Open this movie&#x27;s web page in your browser.</td></tr>
+<tr><td><b>GestureDetector [icon: open_in_browser]</b></td><td>Open this movie&#x27;s web page in Edge.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Get uncensored&quot; [icon: upgrade]</b></td><td>Look for an uncensored version of this movie you already own and open the download window.</td></tr>
 <tr><td><b>ElevatedButton.icon [icon: check_circle_outline]</b></td><td>You already have this movie. Opens the download window if you still want to look for links.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Download&quot; [icon: download_outlined]</b></td><td>Look for download links for this movie and open the download window.</td></tr>
@@ -1411,12 +1411,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Save</b></td><td>Save the entered key.</td></tr>
 <tr><td><b>GestureDetector</b></td><td>Press and hold on this setting to reset it to its default value.</td></tr>
 <tr><td><b>Copied $url</b></td><td>Copy this website address to the clipboard.</td></tr>
-<tr><td><b>IconButton [icon: open_in_new]</b></td><td>Open this website in your browser, for example when its tab disappeared or the site wants a check.</td></tr>
+<tr><td><b>IconButton [icon: open_in_new]</b></td><td>Open this website in Edge, for example when its tab disappeared or the site wants a check.</td></tr>
 <tr><td><b>Switch</b></td><td>Turn this setting on or off.</td></tr>
 <tr><td><b>DropdownButton</b></td><td>Choose a value for this setting.</td></tr>
 <tr><td><b>ListTile [icon: open_in_new, chevron_right]</b></td><td>Click to change this setting. It is now: {...}</td></tr>
-<tr><td><b>IconButton [icon: open_in_new]</b></td><td>Open {...} in your browser - the page where you make or change this key or password.</td></tr>
-<tr><td><b>TextButton.icon - &quot;Open ${Uri.parse(e.webUrl!).host}&quot; [icon: open_in_new]</b></td><td>Open {...} in your browser - make or change the key or password there, then paste it below.</td></tr>
+<tr><td><b>IconButton [icon: open_in_new]</b></td><td>Open {...} in Edge - the page where you make or change this key or password.</td></tr>
+<tr><td><b>TextButton.icon - &quot;Open ${Uri.parse(e.webUrl!).host}&quot; [icon: open_in_new]</b></td><td>Open {...} in Edge - make or change the key or password there, then paste it below.</td></tr>
 <tr><td><b>Reset to default</b></td><td>Put this setting back to its default value.</td></tr>
 <tr><td><b>Copy key</b></td><td>Copy the internal name of this setting to the clipboard.</td></tr>
 <tr><td><b>Switch</b></td><td>Show or hide the advanced settings that are normally hidden.</td></tr>
@@ -1447,7 +1447,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Cancel</b></td><td>Close this window without changing the list.</td></tr>
 <tr><td><b>Save</b></td><td>Save the list as shown.</td></tr>
 <tr><td><b>IconButton [icon: copy]</b></td><td>Copy the Tailscale address {...}, to type it in the remote by hand.</td></tr>
-<tr><td><b>Get Tailscale</b></td><td>Open the Tailscale download page in your browser.</td></tr>
+<tr><td><b>Get Tailscale</b></td><td>Open the Tailscale download page in Edge.</td></tr>
 <tr><td><b>IconButton [icon: shield_outlined]</b></td><td>Let the Android remote reach this PC through Windows Firewall on your home network (needed for &quot;Find my PC&quot;). Windows asks for permission once.</td></tr>
 <tr><td><b>IconButton [icon: refresh]</b></td><td>Check again whether Tailscale is running on this PC.</td></tr>
 <tr><td><b>Cancel</b></td><td>Keep this device paired.</td></tr>

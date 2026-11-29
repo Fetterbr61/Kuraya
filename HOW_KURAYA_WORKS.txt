@@ -1,11 +1,20 @@
 HOW KURAYA WORKS
 ================
 
-Kuraya 2.0.7-beta.1 (test version) — Where Your Japanese Adult Movies Lives.
+Kuraya 2.0.8-beta.1 (test version) — Where Your Japanese Adult Movies Lives.
 
 This is the complete description of what Kuraya does and how it does it, written for
 users. The newest changes are in CHANGELOG.md. Kuraya is for adults (18+) and for
 managing a collection you own.
+
+RESPONSIBILITY
+Kuraya hosts no video and provides no video content. Links that Kuraya shows (for
+example in the series or multi-movie dialog) come from public websites that already
+publish them. Kuraya does not control those sites. Opening or downloading a link is
+your own choice and your own responsibility. You own the files in Kuraya, and you are
+responsible for them and for their legality where you live. Kuraya is not responsible
+for the movies used in Kuraya.
+Kuraya is free software under the MIT licence (the file LICENSE), provided as is, without any warranty.
 
 
 1. What Kuraya is
@@ -14,7 +23,8 @@ managing a collection you own.
 Kuraya is a Windows program that organises a library of Japanese adult movies (JAV)
 stored on your own drives. You point it at your folders and it:
 
-- recognises every movie by its DVD-ID (the product code, e.g. ABP-112),
+- recognises a movie by its DVD-ID (the product code, e.g. ABP-112); a movie without one
+  can be imported by its title (Media Tools > Import folder (no DVD-ID)),
 - fetches the title, cover, actresses, genres, studio, series and release date
   from several public movie databases,
 - files every movie into a tidy folder structure you can also browse in Explorer,
@@ -162,12 +172,17 @@ happens because you started it — never as a side effect of opening Kuraya.
 
 
 Movies that are not in folders
-Kuraya reads a movie only when it sits in its own folder, and every movie needs
-at least its DVD-ID in the file name. When Scan Library finds loose movie files
+Kuraya reads a movie only when it sits in its own folder, and the movie sites find it
+by the DVD-ID in the file name. When Scan Library finds loose movie files
 in a library folder, it asks whether to move the ones with a DVD-ID to the
 Pre-Inbox. There Kuraya checks, scrapes, renames and files them by itself.
 Files without a DVD-ID stay where they are: put the DVD-ID in the name (for
-example ABP-112.mp4) and scan again. Nothing is overwritten.
+example ABP-112.mp4) and scan again, or import them by title with Media Tools >
+Import folder (no DVD-ID). Each movie then gets its own folder, its file name as the
+title, its folder name as the series and a cover picture from the movie. The movie
+sites can not look it up by a code, so it gets no cast, studio or genres from them;
+Kuraya can search Japan Femdom for the title and you pick the result, or none.
+Nothing is overwritten.
 Movies that are already in a folder, even one with an odd name, are read as they
 are. Right-click, Names & Info, Check & Fix Names shows what is not standard and
 fixes it after you agree.
@@ -221,8 +236,9 @@ For a movie without English subtitles Kuraya can make them in two steps:
 
 1. Transcribe — speech is turned into a Japanese subtitle file by Whisper on your
    graphics card (anime-whisper when installed, otherwise Subtitle Edit's Faster-Whisper).
-2. Translate — the Japanese text is translated to English by DeepSeek (needs a
-   DeepSeek API key in Settings; the cost is about a few cents per movie). The result is
+2. Translate — with your own DeepSeek key the Japanese text is translated by DeepSeek
+   (best English, about a few cents per movie; the text is sent to DeepSeek). Without a
+   key the English is made on your own PC (Whisper or the local AI, Ollama). The result is
    <movie>.DeepSeek.EN.srt next to the video.
 
 Rules Kuraya always follows:
@@ -288,8 +304,11 @@ upload speed of your home internet; turn on Smooth mode in the remote if it stut
 ------------------------------
 
 - Scraping sends the DVD-ID to the movie databases you enabled, to look it up.
-- Translation runs on your own PC with Ollama; the subtitle text is not sent anywhere.
-  Other cloud AI (DeepL) is used only if you add its key.
+- Translation: without a DeepSeek key it runs on your own PC (Ollama or Whisper); the
+  subtitle text is not sent anywhere. With your own DeepSeek key, the subtitle text is
+  sent to DeepSeek to be translated.
+- Import folder (no DVD-ID) sends the movie's title to Japan Femdom only when you ask
+  it to search.
 - Ollama runs on your own PC; nothing leaves it.
 - Kuraya sends nothing to its developers: no accounts, no tracking, no statistics.
 - Your files never leave your drives (the remote app streams over your home network only).

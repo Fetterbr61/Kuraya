@@ -17,6 +17,27 @@ repository.
 
 ---
 
+## [2.0.8-beta.1] — 2026-11-29 — Movies imported by title keep their names, a licence, and clearer guides
+
+- Saving a movie that was imported by its title (Edit details > Save) emptied its title, marked it as a DVD-ID movie and renamed its folder and video to 'Title Unknown - Rescrape'. Now it keeps its title, its names and its 'imported by title' mark, so it is never searched on the movie sites. Added genres are saved. (urgent) (#2284)
+- Saving in Edit details no longer changes the date a movie was added to today. (#2284)
+- Kuraya now has a licence: MIT. Kuraya is provided as is, without any warranty. The video player inside Kuraya (libmpv) keeps its own licence (LGPL version 3); its notice and licence texts now come with Kuraya. (#2283)
+- The README, the guide, the release notes, the About box and the first Setup page now say clearly: Kuraya hosts no video and provides no video content, links come from public websites, and you are responsible for your own files. (#2283)
+- The guides said that every movie needs its DVD-ID in the file name. That was wrong: a movie without one can be imported by its title (Media Tools > Import folder (no DVD-ID)). The README, both guides, the website and the browser helper's guide now say that a DVD-ID is best, explain the title import and its Japan Femdom title search, and say that with a DeepSeek key the subtitle text is sent to DeepSeek. Buttons that open a web page now say they open it in Edge. (#2283)
+- Before each release the guides and the texts in the app are checked against the newest changes. A release stops until that is done. (#2283)
+
+## [2.0.7-beta.3] — 2026-11-29
+
+- Saving a movie that was imported by its title (Edit details > Save) emptied its title, marked it as a DVD-ID movie and renamed its folder and video to 'Title Unknown - Rescrape'. Now it keeps its title, its names and its 'imported by title' mark, so it is never searched on the movie sites. Added genres are saved. (urgent) (#2284)
+- Saving in Edit details no longer changes the date a movie was added to today. (#2284)
+
+## [2.0.7-beta.2] — 2026-11-29
+
+- Kuraya now has a licence: MIT. Kuraya is provided as is, without any warranty. The video player inside Kuraya (libmpv) keeps its own licence (LGPL version 3); its notice and licence texts now come with Kuraya. (#2283)
+- The README, the guide, the release notes, the About box and the first Setup page now say clearly: Kuraya hosts no video and provides no video content, links come from public websites, and you are responsible for your own files. (#2283)
+- The guides said that every movie needs its DVD-ID in the file name. That was wrong: a movie without one can be imported by its title (Media Tools > Import folder (no DVD-ID)). The README, both guides, the website and the browser helper's guide now say that a DVD-ID is best, explain the title import and its Japan Femdom title search, and say that with a DeepSeek key the subtitle text is sent to DeepSeek. Buttons that open a web page now say they open it in Edge. (#2283)
+- Before each release the guides and the texts in the app are checked against the newest changes. A release stops until that is done. (#2283)
+
 ## [2.0.7-beta.1] — 2026-11-29
 
 - Warashi has been down for weeks. Kuraya now checks it once a day (every 6 hours while it is down) and skips it everywhere while it does not answer, instead of trying it for every actress and movie. It is used again by itself as soon as it answers. (#2282)

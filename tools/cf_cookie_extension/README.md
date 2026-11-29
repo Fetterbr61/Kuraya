@@ -6,8 +6,8 @@ Cloudflare-protected sites take the fast direct path instead of FlareSolverr.
 
 ## Why an extension?
 
-Chrome 127+ encrypts cookies on disk with **App-Bound Encryption (v20)**. Your
-Chrome is v151 and uses it, so the app cannot decrypt the on-disk cookie DB with
+Chrome 127+ encrypts cookies on disk with **App-Bound Encryption (v20)**, so the
+app cannot decrypt the on-disk cookie DB with
 DPAPI. A tiny extension has native, already-decrypted access via `chrome.cookies`
 — it is immune to future Chrome changes and never needs Chrome closed.
 
@@ -65,6 +65,8 @@ AND the correct browser TLS), and POSTs the HTML back to `/api/cf-fetch-result`.
 Also: when you start a scrape, the app asks the extension to push the freshest
 cf_clearance immediately, so it's always up to date.
 
-**After updating: reload the extension** in `chrome://extensions` (Developer mode →
-reload), and keep Chrome open while scraping. If Chrome/the extension is closed, the
-app falls back to FlareSolverr automatically.
+**After updating: reload the extension** in `edge://extensions` or `chrome://extensions`
+(Developer mode → reload). When a site needs the extension and the browser is closed, Kuraya
+opens Edge by itself (Settings: "Open the browser when a site needs it"). Kuraya also opens
+every web page it shows you in Edge, so Edge does not have to be your default browser. If the
+extension is not connected, the app falls back to FlareSolverr.

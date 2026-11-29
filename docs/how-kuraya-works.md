@@ -1,6 +1,6 @@
 # How Kuraya works
 
-**Kuraya 0.9.0-beta.1 (test version)** — *Where Your Japanese Adult Movies Lives.*
+*Where Your Japanese Adult Movies Lives.*
 
 This is the complete description of what Kuraya does and how it does it, written for
 users. The newest changes are in CHANGELOG.md. Kuraya is for adults (18+) and for
@@ -13,7 +13,7 @@ managing a collection you own.
 Kuraya is a Windows program that organises a library of Japanese adult movies (JAV)
 stored on your own drives. You point it at your folders and it:
 
-- recognises every movie by its **DVD-ID** (the product code, e.g. `ABP-112`),
+- recognises a movie by its **DVD-ID** (the product code, e.g. `ABP-112`); a movie without one can be imported by its title,
 - fetches the **title, cover, actresses, genres, studio, series and release date**
   from several public movie databases,
 - files every movie into a **tidy folder structure** you can also browse in Explorer,
@@ -111,17 +111,14 @@ Kuraya tells you which tool it needs and offers to open Setup.
 
 ## 5. How a new movie travels
 
-> **⚠️ Every movie needs its DVD-ID in the file name**
-> Kuraya recognises a movie **only by its DVD-ID** (the product code, for example `ABP-112` or `SONE-804`).
-> A file with a normal text name is **not recognised** — it is not scraped, not filed and not matched
-> against what you already own. Look the ID up first and put it in the name:
+> **⚠️ Best: the DVD-ID in the file name**
+> With the DVD-ID (the product code, for example `ABP-112` or `SONE-804`) Kuraya finds the movie on the movie
+> sites and fills in its cover, title, cast, studio and genres.
 >
 > | File name | Result |
 > |---|---|
-> | `ABP-112.mp4`, `[HD]SONE-804-C.mkv`, `hhd800.com@IPX-177.mp4` | ✓ recognised (site tags and suffixes are ignored) |
-> | `My Holiday Video.mp4`, `beach party 2019.mp4`, `new movie final.mkv` | ✗ not recognised — rename it with its DVD-ID, then scan again |
->
-> Nothing is renamed or moved for you when there is no DVD-ID in the name.
+> | `ABP-112.mp4`, `[HD]SONE-804-C.mkv`, `hhd800.com@IPX-177.mp4` | ✓ found on the movie sites (site tags and suffixes are ignored) |
+> | `My Holiday Video.mp4`, `beach party 2019.mp4` | use **Media Tools > Import folder (no DVD-ID)**: own folder, title from the file name, folder name as series, cover from the movie; no data from the movie sites. Kuraya can search Japan Femdom for the title; you pick the result. |
 
 ```
  Pre-Inbox (optional)  ->  Inbox  ->  Scrape  ->  Library (sorted folders)
@@ -190,7 +187,7 @@ D:\Movies\                           D:\Movies\
   [HD]SONE-804-C.mkv                   SONE-804\  ...
   hhd800.com@IPX-177.mp4               IPX-177\   ...
   SSIS-001 CD1.mp4 + CD2.mp4           SSIS-001\  (you choose: join the parts, or keep them as Part 1 / Part 2)
-  My Holiday Video.mp4                 My Holiday Video.mp4   <- no DVD-ID: stays, rename it first
+  My Holiday Video.mp4                 My Holiday Video.mp4   <- no DVD-ID: stays (rename it, or Import folder by title)
 ```
 
 Movies that are already in a folder, even one with an odd name, are read as they are. Right-click > **Check & Fix Names** shows what is not standard and fixes it after you agree.
@@ -239,8 +236,9 @@ For a movie without English subtitles Kuraya can make them in two steps:
 
 1. **Transcribe** — speech is turned into a Japanese subtitle file by Whisper on your
    graphics card (anime-whisper when installed, otherwise Subtitle Edit's Faster-Whisper).
-2. **Translate** — the Japanese text is translated to English by the **local AI (Ollama)**
-   on your own PC: free, private, nothing leaves your computer. For the best style install
+2. **Translate** — with your own **DeepSeek** key the Japanese text is translated by DeepSeek (best English,
+   about a few cents per movie; the text is sent to DeepSeek). Without a key it is translated by the **local AI
+   (Ollama)** on your own PC: free, private, nothing leaves your computer. For the best style install
    the model once: `ollama pull huihui_ai/gemma-4-abliterated:12b` (Kuraya uses it when
    it is installed, otherwise your main local model). Kuraya asks it to keep the intimate
    tone of the scene, including kissing and breathing sounds. The result is
@@ -292,8 +290,9 @@ release as Kuraya: an older remote can not pair.
 ## 11. What goes online — privacy
 
 - **Scraping** sends the **DVD-ID** to the movie databases you enabled, to look it up.
-- **Translation** runs on your own PC with Ollama; the subtitle text is not sent anywhere.
-  Other cloud AI (DeepL) is used only if you add its key.
+- **Translation**: without a DeepSeek key it runs on your own PC (Ollama or Whisper); the subtitle text is not
+  sent anywhere. With your own DeepSeek key, the subtitle text is sent to DeepSeek to be translated.
+- **Import folder (no DVD-ID)** sends the movie's title to Japan Femdom only when you ask it to search.
 - **Ollama** runs on your own PC; nothing leaves it.
 - Kuraya sends **nothing** to its developers: no accounts, no tracking, no statistics.
 - Your files never leave your drives (the remote app streams over your home network only).
