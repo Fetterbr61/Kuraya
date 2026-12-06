@@ -17,6 +17,26 @@ repository.
 
 ---
 
+## [2.0.8-beta.5] — 2026-12-05 — FlareSolverr only on this PC, and less disk writing
+
+- FlareSolverr set up by Kuraya now listens on this PC only (it was open to the whole network, without a login). (security) (#2288)
+- FlareSolverr no longer writes to the disk all the time, and its browser sessions are closed when they are not used and when Kuraya quits. (#2288)
+- When Kuraya had to rebuild FlareSolverr it also removed every other stopped Docker container on the PC. It now touches only its own. (#2288)
+- The website and the project page now say what Kuraya is in the words people search for: a free JAV movie manager, organizer and scraper for Windows. The site map has every page with today's date. (#2286)
+
+## [2.0.8-beta.4] — 2026-12-03
+
+- FlareSolverr set up by Kuraya now listens on this PC only (it was open to the whole network, without a login). (security) (#2288)
+- FlareSolverr no longer writes to the disk all the time, and its browser sessions are closed when they are not used and when Kuraya quits. (#2288)
+- When Kuraya had to rebuild FlareSolverr it also removed every other stopped Docker container on the PC. It now touches only its own. (#2288)
+
+## [2.0.8-beta.3] — 2026-12-01
+
+
+## [2.0.8-beta.2] — 2026-11-29
+
+- The website and the project page now say what Kuraya is in the words people search for: a free JAV movie manager, organizer and scraper for Windows. The site map has every page with today's date. (#2286)
+
 ## [2.0.8-beta.1] — 2026-11-29 — Movies imported by title keep their names, a licence, and clearer guides
 
 - Saving a movie that was imported by its title (Edit details > Save) emptied its title, marked it as a DVD-ID movie and renamed its folder and video to 'Title Unknown - Rescrape'. Now it keeps its title, its names and its 'imported by title' mark, so it is never searched on the movie sites. Added genres are saved. (urgent) (#2284)
