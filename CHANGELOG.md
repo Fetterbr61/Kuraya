@@ -17,6 +17,15 @@ repository.
 
 ---
 
+## [2.0.8-beta.7] — 2026-12-12
+
+- Updated helper packages to newer versions with bug fixes: web requests (http 1.7.0), file picker (13.6.1), cover image cache, tray menu, HTML/XML reading and logging. No change to how Kuraya works. (#2290)
+- Kuraya is now built with Flutter 3.50.2 (it was 3.50.1), a bug-fix update of the framework Kuraya runs on. (#2290)
+- Packages updated: `cached_network_image` 4.0.7 → 4.1.1, `file_picker` 13.4.1 → 13.6.1, `html` 0.15.7 → 0.15.8, `http` 1.6.0 → 1.7.0, `talker` 5.2.0 → 5.3.0, `talker_flutter` 5.2.0 → 5.3.0, `tray_manager` 0.9.1 → 0.9.2, `xml` 7.1.0 → 7.2.0.
+
+## [2.0.8-beta.6] — 2026-12-07
+
+
 ## [2.0.8-beta.5] — 2026-12-05 — FlareSolverr only on this PC, and less disk writing
 
 - FlareSolverr set up by Kuraya now listens on this PC only (it was open to the whole network, without a login). (security) (#2288)
