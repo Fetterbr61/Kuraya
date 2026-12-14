@@ -14,6 +14,7 @@ Kuraya itself is under the MIT licence (see `LICENSE`). The parts below come wit
 | `objectbox.dll` | ObjectBox, the library database | Apache-2.0 |
 | `zlib.dll` | zlib compression | zlib licence |
 | `d3dcompiler_47.dll`, `WebView2Loader.dll` | Microsoft redistributable files | Microsoft redistribution terms |
+| `msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll` | Microsoft Visual C++ runtime, so Kuraya starts on a Windows without it | Microsoft Visual C++ redistributable terms |
 | other `*_plugin.dll` | Flutter plugins | their own open-source licences (see below) |
 
 Every Dart and Flutter package in Kuraya, with its full licence text, is listed in the app: **About > View licenses**. The package list with versions is `docs/PACKAGES.md`.

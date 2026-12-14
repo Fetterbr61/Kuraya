@@ -17,6 +17,14 @@ repository.
 
 ---
 
+## [2.0.8-beta.9] — 2026-12-14
+
+- Kuraya, the Setup and Kuraya Remote for Windows now start on a Windows PC that has never had the Microsoft Visual C++ runtime. Before, a clean Windows 11 stopped with "MSVCP140.dll was not found". The three runtime files now ship next to the program. (urgent) (#2294)
+
+## [2.0.8-beta.8] — 2026-12-13
+
+- Every search box: put words in quotes for an exact phrase - "school girl" finds those two words in that order. Without quotes the words may be in any order, as before. (#2293)
+
 ## [2.0.8-beta.7] — 2026-12-12
 
 - Updated helper packages to newer versions with bug fixes: web requests (http 1.7.0), file picker (13.6.1), cover image cache, tray menu, HTML/XML reading and logging. No change to how Kuraya works. (#2290)
