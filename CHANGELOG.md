@@ -20,6 +20,8 @@ repository.
 ## [2.0.8-beta.9] — 2026-12-14
 
 - Kuraya, the Setup and Kuraya Remote for Windows now start on a Windows PC that has never had the Microsoft Visual C++ runtime. Before, a clean Windows 11 stopped with "MSVCP140.dll was not found". The three runtime files now ship next to the program. (urgent) (#2294)
+- Kuraya Remote for Windows no longer crashes when a video starts on some Intel graphics laptops. If a video ever brings the Remote down, the next video plays in safe mode (no graphics-card decoding), so it cannot happen again. (urgent) (#2295)
+- Kuraya Remote for Windows: playback is smooth. It no longer stutters every 10 seconds (the Remote kept an unused copy of the whole film list in its settings and rewrote it with every position save), it loads up to 2 GB of the film ahead, and the version number changes with every build. (#2298-#2300, #2297)
 
 ## [2.0.8-beta.8] — 2026-12-13
 
