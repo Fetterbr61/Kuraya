@@ -1,7 +1,7 @@
 HOW KURAYA WORKS
 ================
 
-Kuraya 2.0.8-beta.9 (test version) — Where Your Japanese Adult Movies Lives.
+Kuraya 2.0.8-beta.45 (test version) — Where Your Japanese Adult Movies Lives.
 
 This is the complete description of what Kuraya does and how it does it, written for
 users. The newest changes are in CHANGELOG.md. Kuraya is for adults (18+) and for
@@ -236,10 +236,11 @@ For a movie without English subtitles Kuraya can make them in two steps:
 
 1. Transcribe — speech is turned into a Japanese subtitle file by Whisper on your
    graphics card (anime-whisper when installed, otherwise Subtitle Edit's Faster-Whisper).
-2. Translate — with your own DeepSeek key the Japanese text is translated by DeepSeek
-   (best English, about a few cents per movie; the text is sent to DeepSeek). Without a
-   key the English is made on your own PC (Whisper or the local AI, Ollama). The result is
-   <movie>.DeepSeek.EN.srt next to the video.
+2. Translate — by default the English is made on your own PC by the local AI (Ollama,
+   Gemma): free, and the text is not sent anywhere. The result is <movie>.Gemma4.EN.srt
+   next to the video. Only if you pick DeepSeek yourself (Settings > Subtitle translator,
+   with your own key) is the text sent to DeepSeek (about a few cents per movie); the
+   result is then <movie>.DeepSeek.EN.srt. A saved key alone sends nothing.
 
 Rules Kuraya always follows:
 - A real English subtitle you already have (downloaded or hand-made) is **never
@@ -304,9 +305,9 @@ upload speed of your home internet; turn on Smooth mode in the remote if it stut
 ------------------------------
 
 - Scraping sends the DVD-ID to the movie databases you enabled, to look it up.
-- Translation: without a DeepSeek key it runs on your own PC (Ollama or Whisper); the
-  subtitle text is not sent anywhere. With your own DeepSeek key, the subtitle text is
-  sent to DeepSeek to be translated.
+- Translation: by default it runs on your own PC (the local AI, Ollama); the subtitle
+  text is not sent anywhere. Only if you pick DeepSeek as Subtitle translator (with your
+  own key) is the subtitle text sent to DeepSeek to be translated.
 - Import folder (no DVD-ID) sends the movie's title to Japan Femdom only when you ask
   it to search.
 - Ollama runs on your own PC; nothing leaves it.

@@ -17,6 +17,106 @@ repository.
 
 ---
 
+## [2.0.8-beta.45] — 2026-12-19
+Everything new since 2.0.8-beta.9, the last public version:
+
+- Subtitles: the local model on your own PC (Gemma) now translates subtitles by default, free and private. DeepSeek is used only when you pick it yourself as Subtitle translator; a saved key alone sends nothing (#2320, #2323).
+- Subtitles: local translation is faster and more reliable. A looping answer is stopped after seconds, no line is dropped because of how the model numbers its answers, and a subtitle with empty or untranslated lines is refused instead of saved (#2320, #2322).
+- Subtitles for films that are not spoken in Japanese: right-click > "Transcribe + Translate — other language…" and Media Tools > Transcribe Folder ask which language is spoken. Chinese and Korean speech is written down in its own language first and then translated to English (#2315, #2324).
+- Subtitles: filter the library by who made the English subtitle (local Gemma or DeepSeek). A film that gets a new subtitle moves to the top of "Recently Added" (#2325, #2317).
+- Kuraya Remote: a paired phone or tablet can again browse every drive and pick any folder (Kuraya's own folders and Windows stay closed), and notes from the Remote's "My notes" page are also saved on the PC (#2336, #2311).
+- A click outside a small window or menu closes it again, with the left or the right mouse button (#2331).
+- The guides and the website now say it right: the local model on your PC translates subtitles by default, and DeepSeek is used only when you pick it yourself (#2340).
+- 19 old code files that nothing in the app used any more were moved out of the app (to the trash folder, not deleted) (#2340).
+
+## [2.0.8-beta.44] — 2026-12-19
+- Packages updated: `cnativeapi` 0.6.3 → 0.6.2, `nativeapi` 0.6.3 → 0.6.2, `nativeapi_flutter` 0.6.3 → 0.6.2, `window_manager` 0.7.2 → 0.5.2. The window could start completely white, so the window package goes back to the version that worked (#2339).
+
+## [2.0.8-beta.43] — 2026-12-19
+- Packages updated: `cnativeapi` 0.6.2 → 0.6.3, `nativeapi` 0.6.2 → 0.6.3, `nativeapi_flutter` 0.6.2 → 0.6.3, `window_manager` 0.5.2 → 0.7.2 (#2338).
+
+## [2.0.8-beta.42] — 2026-12-19
+- Packages updated: `safe_local_storage` 2.0.7 → 2.0.8, a package the video player uses (#2337).
+
+## [2.0.8-beta.41] — 2026-12-19
+- Remote: a paired phone or tablet can again browse every drive and pick any folder, as before 2.0.5-beta.54. Kuraya's own folder, its cache, your user folder and Windows stay closed; delete still only moves to the trash. A device that is not paired still sees only the shared folders (#2336).
+
+## [2.0.8-beta.40] — 2026-12-19
+- Packages updated: `cached_network_image` 4.1.1 → 4.1.2, `file_picker` 13.6.1 → 13.6.3, `path_provider` 2.1.6 → 2.1.7 (#2335).
+
+## [2.0.8-beta.39] — 2026-12-18
+
+## [2.0.8-beta.38] — 2026-12-18
+
+## [2.0.8-beta.37] — 2026-12-18
+
+## [2.0.8-beta.36] — 2026-12-18
+- A click outside a small window or menu (for example the right-click menu of a Tube film) closes it again, with the left or the right mouse button. Before, the menu stayed open until you chose something (#2331).
+
+## [2.0.8-beta.35] — 2026-12-18
+
+## [2.0.8-beta.34] — 2026-12-18
+- Developer start: after a restart of the running app (Shift+R) the window no longer shows the picture in only the top-left part of the screen (#2329).
+
+## [2.0.8-beta.33] — 2026-12-18
+
+## [2.0.8-beta.32] — 2026-12-18
+
+## [2.0.8-beta.31] — 2026-12-18
+
+## [2.0.8-beta.30] — 2026-12-17
+- Subtitles: you can now filter the library by which translator made the English subtitle ("E — English by local Gemma" / "E — English by DeepSeek"), and the Remote has Gemma and DeepSeek sort chips that put those movies first; the Remote now counts a Gemma subtitle as English made by Kuraya (#2325).
+
+## [2.0.8-beta.29] — 2026-12-17
+- Speech finding: Chinese and Korean clips are now transcribed with WhisperJAV (Qwen3-ASR), Japanese with Subtitle Edit's engine one clip at a time; AnimeWhisper and the batched recipe are off by default. One function picks the engine, and new settings let you set the WhisperJAV path or bring AnimeWhisper back (#2324).
+
+## [2.0.8-beta.28] — 2026-12-17
+- Translation: the local model (Gemma) is now the default everywhere. DeepSeek is used only when you pick it yourself (Subtitle translator or Genre model provider); a saved key alone no longer sends anything to DeepSeek, and with the local translator the app no longer falls back to free Whisper English when no DeepSeek key exists. "Redo old subtitles" costs GPU time only (#2323).
+
+## [2.0.8-beta.27] — 2026-12-17
+- Subtitles: the translator now reads every way the local model numbers its answers ("35.", "35:" or "35)"), so no line is dropped and left untranslated; a finished English subtitle with an empty or "[not translated]" line is refused instead of saved (#2322).
+
+## [2.0.8-beta.26] — 2026-12-16
+- Movie card (private build only): a small grey box after the E letter shows who translated the English subtitle: DS = DeepSeek, G = Gemma, DS+G when both are there. Hover it to see the file (#2321).
+
+## [2.0.8-beta.25] — 2026-12-16
+- Subtitles: a translator note that the local model did not close ("<<?: ...") no longer shows up in the subtitle text (#2320b).
+
+## [2.0.8-beta.24] — 2026-12-16
+- Subtitles: with Subtitle translator set to the local model, no line goes to DeepSeek any more, even when a DeepSeek key is saved (#2320).
+- Subtitles: local translation is faster - a looping answer is stopped after seconds, and a bulk run swaps to the reserve model once at the end instead of for every clip (#2320).
+
+## [2.0.8-beta.23] — 2026-12-16
+- Subtitles: a bulk run can now transcribe every clip first and translate them all afterwards in one go, so the local translator is loaded only once (#2319).
+
+## [2.0.8-beta.22] — 2026-12-16
+
+## [2.0.8-beta.21] — 2026-12-16
+
+## [2.0.8-beta.20] — 2026-12-16
+
+## [2.0.8-beta.19] — 2026-12-16
+- A film that gets a new subtitle moves to the top of "Recently Added": its "date added" becomes today. This counts for every new subtitle: made by transcribe + translate (also in big batch runs), downloaded from SexTB, attached as a file, or read from a burned-in subtitle. (#2317)
+
+## [2.0.8-beta.17] — 2026-12-16
+- Subtitles for films that are not spoken in Japanese: right-click > "Transcribe + Translate — other language…" and Media Tools > Transcribe Folder now ask which language is spoken (Chinese, Korean, Auto-detect; the folder button also Japanese). Chinese speech is written down in Chinese and then translated to English, instead of being forced into Japanese. A transcript that is named Japanese but written in Chinese or Korean is now translated as what it really is. In a folder with many clips, each clip only uses its own subtitle files, and an English .ass subtitle is never replaced. Running Transcribe Folder again continues where it stopped. (#2315)
+
+## [2.0.8-beta.16] — 2026-12-16
+- Developer tool: the monthly update check now checks every Subtitle Edit copy on the PC, sees that a test version (beta, rc) is older than the release, and no longer waits for a click at the end. (#2314)
+
+## [2.0.8-beta.15] — 2026-12-14
+- Kuraya Remote: notes written in the Remote's "My notes" page are also saved on the PC (only from a paired device). (#2311)
+
+## [2.0.8-beta.14] — 2026-12-14
+
+## [2.0.8-beta.13] — 2026-12-14
+
+## [2.0.8-beta.12] — 2026-12-14
+
+## [2.0.8-beta.11] — 2026-12-14
+
+## [2.0.8-beta.10] — 2026-12-14
+
 ## [2.0.8-beta.9] — 2026-12-14
 
 - Kuraya, the Setup and Kuraya Remote for Windows now start on a Windows PC that has never had the Microsoft Visual C++ runtime. Before, a clean Windows 11 stopped with "MSVCP140.dll was not found". The three runtime files now ship next to the program. (urgent) (#2294)
