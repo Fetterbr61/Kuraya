@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>IconButton [icon: close]</b></td><td>Close</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Process Inbox&quot; [icon: inbox]</b></td><td>Process the movies waiting in your inbox folder.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Open Setup&quot; [icon: settings_suggest]</b></td><td>Open the setup wizard to choose your library and inbox folders.</td></tr>
-<tr><td><b>OutlinedButton.icon - &quot;Scan library&quot; [icon: refresh]</b></td><td>Look through your library folders again and add any movies that are missing from the app. Needs a library folder to be set first. ######################################################################## # Controls that deliberately have no tooltip ######################################################################## lib/main.dart:933 drag handle only; the chip inside has the tooltip (it says it can be dragged) lib/main.dart:1015 drag handle only; the task console button inside has the tooltip lib/services/core/movie_context_menu.dart:2525 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2531 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2542 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/ui/screens/media_player_screen.dart:2505 a SnackBarAction takes no tooltip; the bar text explains it lib/ui/screens/tube_video_player_screen.dart:1053 the whole video surface (tap = show controls, drag = volume / brightness / seek). A tooltip here would pop up over the playing video. lib/ui/screens/tube_video_player_screen.dart:1586 only stops a tap on the open settings panel from reaching the video behind it; the panel&#x27;s own buttons have tooltips. lib/ui/widgets/cascading_menu.dart:72 the row&#x27;s own child already carries its tooltip (built by _buildMenuItem) SnackBar action buttons (&quot;Open&quot;, &quot;RESCUE&quot;, ...) part of a message, not a screen control</td></tr>
+<tr><td><b>OutlinedButton.icon - &quot;Scan library&quot; [icon: refresh]</b></td><td>Look through your library folders again and add any movies that are missing from the app. Needs a library folder to be set first. ######################################################################## # Controls that deliberately have no tooltip ######################################################################## lib/main.dart:924 drag handle only; the chip inside has the tooltip (it says it can be dragged) lib/main.dart:1006 drag handle only; the task console button inside has the tooltip lib/services/core/movie_context_menu.dart:2550 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2556 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/services/core/movie_context_menu.dart:2567 radio option inside the &#x27;how much to move&#x27; dialog; its own label says what it does lib/ui/screens/media_player_screen.dart:2538 a SnackBarAction takes no tooltip; the bar text explains it lib/ui/screens/tube_video_player_screen.dart:1076 the whole video surface (tap = show controls, drag = volume / brightness / seek). A tooltip here would pop up over the playing video. lib/ui/screens/tube_video_player_screen.dart:1609 only stops a tap on the open settings panel from reaching the video behind it; the panel&#x27;s own buttons have tooltips. lib/ui/widgets/cascading_menu.dart:72 the row&#x27;s own child already carries its tooltip (built by _buildMenuItem) lib/utils/selectable_dialog.dart:39 the empty area around the dialog; a click there closes it (#2331) SnackBar action buttons (&quot;Open&quot;, &quot;RESCUE&quot;, ...) part of a message, not a screen control</td></tr>
 </table></details>
 <details><summary><b>Closing Kuraya and paused scrapes</b> (4)</summary><table>
 <tr><td><b>No</b></td><td>Keep the app open.</td></tr>
@@ -73,7 +73,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Install now</b></td><td>Download and install the new version now.</td></tr>
 </table></details>
 <h2 id="ch2">2. The main screen</h2><p class="sub">The movie grid, the toolbar, the search box, the log and the background jobs.</p>
-<details><summary><b>Main screen and toolbar</b> (72)</summary><table>
+<details><summary><b>Main screen and toolbar</b> (73)</summary><table>
+<tr><td><b>IconButton [icon: arrow_back]</b></td><td>Close New Releases and go back to where you were.</td></tr>
 <tr><td><b>TextButton.icon - &quot;Project page&quot; [icon: public]</b></td><td>Open the {...} project page in Edge.</td></tr>
 <tr><td><b>IconButton [icon: remove]</b></td><td>Minimize — scan keeps running in background</td></tr>
 <tr><td><b>From the whole current view</b></td><td>Where the movies are taken from.</td></tr>
@@ -339,11 +340,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Cancel</b></td><td>Close this window without renaming anything.</td></tr>
 <tr><td><b>Rename</b></td><td>Rename the file to the name typed above. Nothing happens if the name is empty.</td></tr>
 </table></details>
-<details><summary><b>Pick a cover</b> (3)</summary><table>
-<tr><td><b>GestureDetector [icon: source, check]</b></td><td>Pick this cover image for the movie. The picked image gets a green frame and a check mark.</td></tr>
-<tr><td><b>Cancel</b></td><td>Close without choosing a cover image.</td></tr>
-<tr><td><b>Use Selected Fanart</b></td><td>Use the picked cover image for this movie. Pick one first.</td></tr>
-</table></details>
 <details><summary><b>Pick a movie</b> (10)</summary><table>
 <tr><td><b>IconButton [icon: play_arrow]</b></td><td>Play movie</td></tr>
 <tr><td><b>IconButton [icon: close]</b></td><td>Close this window.</td></tr>
@@ -355,14 +351,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Skip ${widget.source}</b></td><td>Skip {...} and go on to the next source.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;❌ No download links found for any selected movie&quot; / &quot;❌ Error: $e&quot; [icon: download]</b></td><td>[state] - Looking for download links, please wait. - Put the picked movie(s) in the download queue. They are downloaded when scraping has finished. - Look up download links for the picked movie(s) and copy them to the clipboard.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Select &amp; Scrape&quot; [icon: check]</b></td><td>[state] - Use the picked movie and scrape its details. - Pick exactly one movie first.</td></tr>
-</table></details>
-<details><summary><b>Subtitle files</b> (6)</summary><table>
-<tr><td><b>IconButton [icon: close]</b></td><td>Close this file browser without choosing anything.</td></tr>
-<tr><td><b>Go</b></td><td>Open the folder or subtitle file whose path you typed or pasted on the left.</td></tr>
-<tr><td><b>ActionChip</b></td><td>Show the contents of {...}</td></tr>
-<tr><td><b>IconButton [icon: arrow_upward]</b></td><td>Up one folder</td></tr>
-<tr><td><b>ListTile [icon: folder, description]</b></td><td>[state] - Open this folder. - Choose this subtitle file.</td></tr>
-<tr><td><b>ListTile [icon: movie_outlined]</b></td><td>Open the folder of this movie in this browser.</td></tr>
 </table></details>
 <details><summary><b>Subtitle editor</b> (6)</summary><table>
 <tr><td><b>Cancel</b></td><td>Keep the subtitle text as it is.</td></tr>
@@ -607,15 +595,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Cancel</b></td><td>Close this window without creating a scraper.</td></tr>
 <tr><td><b>Generate Scraper</b></td><td>Create a new scraper file from the web address and selectors entered above.</td></tr>
 </table></details>
-<details><summary><b>Scraper log</b> (1)</summary><table>
-<tr><td><b>IconButton [icon: clear]</b></td><td>Clear all lines from this log window.</td></tr>
-</table></details>
-<details><summary><b>Cloudflare cookie</b> (4)</summary><table>
-<tr><td><b>IconButton [icon: close]</b></td><td>Close this window.</td></tr>
-<tr><td><b>OutlinedButton</b></td><td>Fill in the form for {...} so you can paste its Cloudflare cookie.</td></tr>
-<tr><td><b>Clear this site</b></td><td>Remove the saved cookie for the site in the form, so the app asks Cloudflare the normal way again.</td></tr>
-<tr><td><b>ElevatedButton.icon - &quot;Save&quot; [icon: save]</b></td><td>Save the site, cookie and User-Agent you filled in. The cookie stays on this computer.</td></tr>
-</table></details>
 <details><summary><b>Uncensored search</b> (4)</summary><table>
 <tr><td><b>ChoiceChip</b></td><td>(text is passed in from elsewhere - see the code)</td></tr>
 <tr><td><b>Skip movies that already have an uncensored version</b></td><td>Leave out movies that are already uncensored, or that you already own an uncensored copy of.</td></tr>
@@ -685,7 +664,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Btn [icon: folder_special]</b></td><td>Pick a folder of loose movie files that have no DVD-ID. Every movie gets its own {...}folder inside the one you pick (same drive, a plain move - nothing is copied or deleted), {...}its subtitles go with it, the file name becomes the title and the folder name the series. {...}The cover is a picture taken from the movie itself (set how far in under Settings). {...}You can first see the plan without anything being moved, and you can let Kuraya look the {...}title up on japanfemdom.net - you always choose the match yourself.</td></tr>
 <tr><td><b>Btn [icon: restart_alt]</b></td><td>Clears the saved scraper progress so the next run starts from the {...}first movie. Does not delete or change any movie data.</td></tr>
 <tr><td><b>Btn [icon: subtitles]</b></td><td>For each foreign-sub (JP/ZH) title: translate the Japanese .ja.srt {...}(Whisper it in Subtitle Edit) or burned subs to English, merge onto {...}clean timing, write &lt;name&gt;.en.srt. Minor-framed titles are skipped. {...}Pause/stop from the task console.</td></tr>
-<tr><td><b>Btn [icon: create_new_folder]</b></td><td>Pick ANY folder (movies need NOT be in the library). Each video is {...}transcribed with language AUTO-DETECT (Japanese -&gt; anime-whisper, {...}other -&gt; Faster-Whisper-XXL), then translated to English and written {...}as &lt;name&gt;.translated-to-EN.srt beside the movie. Minor-framed titles {...}are skipped. Pause/stop from the Task Console.</td></tr>
+<tr><td><b>Btn [icon: create_new_folder]</b></td><td>Pick ANY folder (movies need NOT be in the library), then the spoken {...}language (Auto / Chinese / Japanese / Korean). Each video is written down {...}in that language (Whisper large-v2), then translated to English beside it. {...}A video that already has English (also an English .ass) is skipped, so {...}running it again continues where it stopped. Pause/stop from the Task Console.</td></tr>
 <tr><td><b>Btn [icon: translate]</b></td><td>For movies flagged as burned-in (hardsub), OCRs a short sample with {...}VideOCR (PaddleOCR, GPU) to detect Japanese / Chinese / English, then {...}buckets them: JP/ZH -&gt; Foreign Sub, EN -&gt; burned-English. Needs VideOCR {...}CLI installed. Saves burnedSubLanguages + updates the Foreign/burned flags.</td></tr>
 <tr><td><b>Chip</b></td><td>When ticked, Get Photos only fills in missing actor details (age, {...}measurements, birthday) for actors who already have a photo. {...}No photos are downloaded. Untick it to download photos.</td></tr>
 <tr><td><b>Btn [icon: stop_circle_outlined, menu_book]</b></td><td>[state] - Click to stop the running bio fill. - The current batch of 4 will finish, then it stops. - Scrapes bio data (age, measurements, birthday) for every actor - that already has a photo but no bio in the database. - Runs entirely in Dart — parallel ×4, no PowerShell window. - Scans every movie&#x27;s actor list and downloads missing photos - from JavDatabase, Warashi, and Sextb in that order. - Actors that already have photos are skipped entirely.</td></tr>
@@ -767,12 +746,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Cancel</b></td><td>Go back without deleting any photos.</td></tr>
 <tr><td><b>Yes, Delete All</b></td><td>Permanently delete every actor photo.</td></tr>
 </table></details>
-<details><summary><b>Actor photos - many at once</b> (4)</summary><table>
-<tr><td><b>IconButton [icon: close]</b></td><td>Close this window.</td></tr>
-<tr><td><b>ElevatedButton.icon - &quot;Start Scraping&quot; [icon: play_arrow]</b></td><td>Start searching for photos for all listed actors.</td></tr>
-<tr><td><b>ElevatedButton.icon [icon: play_arrow, pause]</b></td><td>[state] - Continue the photo search where it paused. - Pause the photo search. You can continue it later.</td></tr>
-<tr><td><b>ElevatedButton.icon - &quot;Stop&quot; [icon: stop]</b></td><td>Stop the photo search.</td></tr>
-</table></details>
 <details><summary><b>Actor result</b> (1)</summary><table>
 <tr><td><b>GestureDetector</b></td><td>[state] - Prev - Go to the previous actor. - Next - Go to the next actor. - Pause - Freeze the display on the current actor so it stops moving on. - Let the display move on to new actors again.</td></tr>
 </table></details>
@@ -799,12 +772,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>GestureDetector [icon: check]</b></td><td>Ignore the suggestion {...}. It is not added to the blacklist.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Ban&quot; [icon: block]</b></td><td>Add the name you typed to the blacklist.</td></tr>
 <tr><td><b>already banned</b></td><td>[state] - {...} is already on the blacklist. - Use {...}</td></tr>
-</table></details>
-<details><summary><b>Check actor names</b> (4)</summary><table>
-<tr><td><b>IconButton [icon: close]</b></td><td>Close this window.</td></tr>
-<tr><td><b>Test</b></td><td>Check the name you typed and show whether the app accepts it as an actress name.</td></tr>
-<tr><td><b>OutlinedButton.icon - &quot;Run All Predefined Tests&quot; [icon: play_arrow]</b></td><td>Run the built-in list of example names through the checker and show every result.</td></tr>
-<tr><td><b>OutlinedButton</b></td><td>Check the example name {...} with the name checker.</td></tr>
 </table></details>
 <details><summary><b>Test the actor scraper</b> (2)</summary><table>
 <tr><td><b>IconButton [icon: close]</b></td><td>Close this window.</td></tr>
@@ -1205,12 +1172,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>Cancel (keep soft subs)</b></td><td>Do not burn the subtitles in. The subtitle stays as a separate soft subtitle file.</td></tr>
 <tr><td><b>ElevatedButton.icon - &quot;Approve &amp; Burn&quot; [icon: local_fire_department]</b></td><td>Burn the subtitles permanently into the uncensored video.</td></tr>
 </table></details>
-<details><summary><b>Compare translators</b> (4)</summary><table>
-<tr><td><b>IconButton [icon: close]</b></td><td>Close this comparison window.</td></tr>
-<tr><td><b>IconButton [icon: refresh]</b></td><td>Refresh model list</td></tr>
-<tr><td><b>OutlinedButton.icon - &quot;Browse .ja.srt…&quot; [icon: folder_open]</b></td><td>Choose a Japanese subtitle file (.ja.srt) from your computer to compare the two translators on.</td></tr>
-<tr><td><b>FilledButton.icon [icon: play_arrow]</b></td><td>[state] - The comparison is already running. - Translate the subtitle with both Ollama and DeepSeek so you can compare the results side by side.</td></tr>
-</table></details>
 <details><summary><b>DeepSeek key</b> (4)</summary><table>
 <tr><td><b>Don&#x27;t ask again</b></td><td>Close this reminder and do not show it again.</td></tr>
 <tr><td><b>Later</b></td><td>Close this reminder now. It will ask again next time.</td></tr>
@@ -1497,6 +1458,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-a
 <tr><td><b>IconButton [icon: content_paste]</b></td><td>Paste the address you copied into the box.</td></tr>
 <tr><td><b>ElevatedButton.icon [icon: download]</b></td><td>Download the picture from this address and show it in the preview. Nothing is saved yet.</td></tr>
 <tr><td><b>ElevatedButton.icon [icon: check]</b></td><td>Save the previewed picture in the movie folder as &quot;{...}-fanart&quot;. Nothing is overwritten: if the movie already has a fanart, nothing is saved.</td></tr>
+</table></details>
+<details><summary><b>Speech Language Dialog</b> (2)</summary><table>
+<tr><td><b>SimpleDialogOption</b></td><td>(text is passed in from elsewhere - see the code)</td></tr>
+<tr><td><b>Cancel</b></td><td>Close without doing anything</td></tr>
 </table></details>
 <details><summary><b>Title Match Dialog</b> (3)</summary><table>
 <tr><td><b>Use this</b></td><td>Use this post: its title and cover are saved on the movie. Nothing else changes.</td></tr>

@@ -4,6 +4,28 @@ The public versions of Kuraya, newest first. Each version lists what changed sin
 
 ---
 
+## 2.0.9-beta.1 — 2026-12-26
+- Search: a choice Internet / My library / Both sits above every search tab of New Releases. "My library" searches your own movies only; "Both" shows the movies you have first, with a green HAVE mark. A search word also finds its related words.
+- Search: AI Scene, Similar and Refine use only the local AI model on your PC. A search that asks the local AI has a Stop button, and it waits by itself while another program does heavy work.
+- Search: keyword and actress searches find movies on MissAV again.
+- Subtitles: lines that the speech model invents over moaning ("please take a break") are heard again by a second speech model before translation. Whispering is caught better, and the translator's own notes no longer show in the subtitle.
+- Subtitles in the background are faster: movies run in blocks of 10, the sound is prepared ahead, and no movie is translated twice. The cards show how far a job is and why a job waits.
+- Compressing a movie and making a subtitle never run at the same time. The job that comes last waits and starts by itself.
+- Tube: a film you already have can play from your own archive or from a site. The related films of a film with a DVD-ID are films with a DVD-ID, and the big picture is sharper. In Kuraya and in Kuraya Remote.
+- Kuraya Remote tells you when a newer Remote is out, and it has an About window. The Remote download for everyone is the public edition.
+- FlareSolverr can run without Docker: give Kuraya the path to flaresolverr.exe, and Kuraya starts the program itself.
+- New licence: from version 2.0.9, Kuraya is no longer under the MIT licence. It is still free to use. It may not be copied, changed or passed on. The names inside the compiled app are hidden in release builds.
+- When a page needs the browser add-on and Edge is not open, Kuraya opens Edge by itself (by its full path, never the default browser). Before, this step ran only for a list of sites that was empty, so with Edge closed the page was not fetched.
+- Browser add-on 1.7.27: a site tab that gives no answer no longer stops every later page of that site. Each call into a tab has a time limit, a tab that does not answer is replaced by a new one, and one job ends after 70 seconds at most. Reload the add-on in Edge to get it.
+- Cloudflare: when FlareSolverr cannot solve the check of a site, it is not asked about that site again for 30 minutes. Before, each film waited 60 seconds for the same answer. The browser add-on is still tried.
+- Kuraya Remote pairing: right after Kuraya starts on the PC, a paired phone or tablet could be told "not paired" once, and the PC showed the "pair a device" bar for it. A device paired in that same moment could also remove the earlier devices from the list. Now every call waits until the device list is read.
+- A message with a button (Undo, Open, Copy path, Pair a device, Rescue) goes away by itself again after a few seconds, on the PC and in Kuraya Remote. It stayed on the screen until you pressed its button.
+- Subtitles: the English translation shows one wording for each line. Two choices with a slash ("strange/weird") and extra words in brackets no longer show.
+- Subtitles: the text Kuraya gives the local translation model no longer shows two words with a slash between them, and two entries in the word list give one English wording.
+- Subtitles: the cleaner that takes the translator's notes out of a line changes only a line that holds a note. Before, it also took the space before a question mark out of normal lines, and the last star of a sound written in stars.
+- Subtitles: a spoken line that starts like a note of the translator is kept. Before, a line such as "*kiss* Wait, not yet" was cut at "Wait", and a line with "Correction:" or "the prompt" could be dropped.
+- Subtitles: when the local translation model writes a line with two choices, with words in brackets or with a note, Kuraya gives the line back to the model one time to write it as one clean sentence. The new line is used only when it is clean and adds nothing new. Before, such a line was only cut down by the cleaner.
+
 ## 2.0.8-beta.45 — 2026-12-19
 - Subtitles: the local model on your own PC (Gemma) now translates subtitles by default, free and private. DeepSeek is used only when you pick it yourself as Subtitle translator; a saved key alone sends nothing.
 - Subtitles: local translation is faster and more reliable. A looping answer is stopped after seconds, no line is dropped because of how the model numbers its answers, and a subtitle with empty or untranslated lines is refused instead of saved.

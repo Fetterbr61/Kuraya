@@ -6,6 +6,9 @@ This is the complete description of what Kuraya does and how it does it, written
 users. The newest changes are in CHANGELOG.md. Kuraya is for adults (18+) and for
 managing a collection you own.
 
+Kuraya is free to use. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied,
+changed or passed on (the file LICENSE). It is provided as is, without any warranty.
+
 ---
 
 ## 1. What Kuraya is
@@ -243,6 +246,10 @@ For a movie without English subtitles Kuraya can make them in two steps:
    it is installed, otherwise your main local model). Kuraya asks it to keep the intimate
    tone of the scene, including kissing and breathing sounds. The result is
    `<movie>.Gemma4.EN.srt` next to the video (`<movie>.DeepSeek.EN.srt` when DeepSeek made it).
+   In the background the local AI works in blocks of 10: Whisper transcribes 10 movies,
+   then those 10 are translated with the model loaded once, then the next 10. So the
+   first English subtitles can take a while to appear; a movie that is being worked on
+   is always finished first.
 
 Rules Kuraya always follows:
 - A real English subtitle you already have (downloaded or hand-made) is **never
@@ -284,6 +291,13 @@ On the PC: *Settings > Network > Kuraya Remote > Pair a device* shows a 6-digit 
 2 minutes. In the remote: *Settings > Pair with Kuraya*, type the code, press *Pair*.
 The PC lists the paired devices and can remove one. Install the remote of the same
 release as Kuraya: an older remote can not pair.
+
+**Update the remote.** When a newer Kuraya Remote is out, an orange icon shows at the top
+of the remote. Click it to read what is new. On Windows press *Update now*: the remote
+downloads the new version, checks it, closes and starts again. The version you had is kept
+in a folder beside it. On Android, download the new app from the release page and install
+it; your settings stay. A remote that runs from a synced folder (Dropbox, OneDrive, Google
+Drive, iCloud Drive) does not update itself: copy its folder to a folder that is not synced.
 
 ---
 

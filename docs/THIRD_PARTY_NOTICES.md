@@ -1,6 +1,6 @@
 # Third-party notices
 
-Kuraya itself is under the MIT licence (see `LICENSE`). The parts below come with Kuraya and keep their own licences.
+Kuraya itself is free to use, but it may not be copied, changed or passed on (see `LICENSE`). The parts below come with Kuraya and keep their own licences.
 
 ## In the Kuraya program folder
 

@@ -26,7 +26,6 @@ const HOSTS = [
   'jav.guru',
   'javlibrary.com',
   'sextb.net', 'sextb.cc',
-  'javpornclub.com',
   'jav-dl.com',
   'extreme-fetish.org',
   'warashi-asian-pornstars.fr',
@@ -148,21 +147,76 @@ async function collect() {
   }
 
   // #1092d harvest login cookies (e.g. pornolab bb_data) across stores.
+  // #2383 the key is searched by SITE (domain) first. The old search asked only
+  // for the address "https://host/". A cookie that the site put on a sub-folder
+  // (path "/forum/") does not match that address, so the key never reached the
+  // app. loginNames = the NAMES (never the values) of the cookies seen on the
+  // login sites, so the app log shows why a key is missing.
   const logins = [];
   const loginSeen = new Set();
-  for (const lc of LOGIN_COOKIES) {
-    for (const store of stores) {
-      for (const u of ['https://' + lc.host + '/', 'https://www.' + lc.host + '/']) {
-        for (const c of await tryGet({ url: u, name: lc.name, storeId: store.id })) {
-          if (!c || !c.value || loginSeen.has(lc.host)) continue;
-          loginSeen.add(lc.host);
-          logins.push({ host: lc.host, name: lc.name, cookie: c.value, userAgent: ua });
-        }
-      }
+  const loginFound = [];
+  const loginNames = {};
+  // #2384 a search that can fail without changing cookieErr: the answer is a
+  // list, or a text that starts with "err:". Used for the report to the app.
+  async function probe(q) {
+    try {
+      const r = await chrome.cookies.getAll(q);
+      return Array.isArray(r) ? r : [];
+    } catch (e) {
+      return 'err:' + ((e && e.message) || String(e));
     }
   }
+  const size = (r) => (Array.isArray(r) ? r.length : r);
+  for (const lc of LOGIN_COOKIES) {
+    const names = new Set();
+    // #2384 how many cookies each KIND of search gives (numbers only), so the
+    // app log shows where the browser keeps the cookies of this site.
+    const counts = { stores: stores.length };
+    const takeLogin = (list, how) => {
+      if (!Array.isArray(list)) return;
+      for (const c of list) {
+        if (!c || !c.name) continue;
+        names.add(c.name);
+        if (c.name !== lc.name || !c.value || loginSeen.has(lc.host)) continue;
+        loginSeen.add(lc.host);
+        logins.push({ host: lc.host, name: lc.name, cookie: c.value, userAgent: ua });
+        loginFound.push(lc.host + ' ' + lc.name + ' path=' + (c.path || '?') + ' via=' + how);
+      }
+    };
+    for (const store of stores) {
+      const byDomain = await probe({ domain: lc.host, storeId: store.id });
+      const byUrl = await probe({ url: 'https://' + lc.host + '/', storeId: store.id });
+      const byWww = await probe({ url: 'https://www.' + lc.host + '/', storeId: store.id });
+      // partitionKey {} = partitioned AND unpartitioned cookies (Chrome 119+)
+      const anyPart = await probe({ domain: lc.host, storeId: store.id, partitionKey: {} });
+      takeLogin(byDomain, 'domain');
+      takeLogin(byUrl, 'url');
+      takeLogin(byWww, 'www');
+      takeLogin(anyPart, 'partition');
+      counts.byDomain = size(byDomain);
+      counts.byUrl = size(byUrl);
+      counts.anyPartition = size(anyPart);
+    }
+    // the store of the extension itself (no storeId)
+    const own = await probe({ domain: lc.host });
+    takeLogin(own, 'own-store');
+    counts.ownStore = size(own);
+    // #2384 the browser hides a cookie WITHOUT the Secure mark unless the
+    // extension may read the http:// address of the site (manifest.json).
+    // A site that does not mark its cookies needs both lines there.
+    for (const scheme of ['https', 'http']) {
+      try {
+        counts[scheme + 'Allowed'] = (chrome.permissions && chrome.permissions.contains)
+          ? await chrome.permissions.contains({ origins: [scheme + '://' + lc.host + '/*'] })
+          : 'no api';
+      } catch (e) {
+        counts[scheme + 'Allowed'] = 'err:' + ((e && e.message) || String(e));
+      }
+    }
+    loginNames[lc.host] = { names: Array.from(names).sort().slice(0, 30), counts };
+  }
 
-  return { cookieErr, entries, logins, totalCf: total, ua };
+  return { cookieErr, entries, logins, loginFound, loginNames, totalCf: total, ua };
 }
 
 async function postTo(url, payload) {
@@ -188,6 +242,8 @@ async function pushAll(reason) {
       totalCfCookies: r.totalCf,
       matched: r.entries.map((e) => e.host),
       cookieError: r.cookieErr || '',
+      logins: r.loginFound || [],        // #2383 which login keys were found (site, name, path)
+      loginNames: r.loginNames || {},    // #2383 cookie NAMES seen on the login sites, no values
       ua: r.ua,
       version: (chrome.runtime.getManifest && chrome.runtime.getManifest().version) || '?', // #1391 so the app log proves which extension build is loaded
     },
@@ -272,7 +328,7 @@ function relaySleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 // stays out of the way.
 // #1981 sextb.net / sextb.cc REMOVED: its ads open new pages/tabs all the time when a real tab is kept open there.
 // Kuraya fetches SexTB through FlareSolverr (no browser tab) instead; the cookie push (HOSTS) stays.
-const TAB_RELAY_HOSTS = ['missav.ws', 'missav.com', 'javlibrary.com', 'javtrailers.com', 'jav-dl.com', 'javpornclub.com', 'extreme-fetish.org', 'warashi-asian-pornstars.fr', 'minnano-av.com', 'luxuretv.com', 'spankbang.com', 'heavy-r.com']; // #1390/#1414 every CF-protected scraper that Dio 403s must have a real-tab fetch fallback: CF's cf_clearance // #1611 luxuretv/spankbang/heavy-r confirmed Cloudflare-protected in tube_search_service.dart (cfSites / _fetchCloudflaredPage) — added so the calibrate test's tube-search checks get the same real-tab bypass instead of a plain (CORS-blocked, then Cloudflare-blocked) fetch.
+const TAB_RELAY_HOSTS = ['missav.ws', 'missav.com', 'javlibrary.com', 'javtrailers.com', 'jav-dl.com', 'extreme-fetish.org', 'warashi-asian-pornstars.fr', 'minnano-av.com', 'luxuretv.com', 'spankbang.com', 'heavy-r.com', 'xcity.jp', 'javgg.co', 'porn4k.to']; // #1390/#1414 every CF-protected scraper that Dio 403s must have a real-tab fetch fallback: CF's cf_clearance // #1611 luxuretv/spankbang/heavy-r confirmed Cloudflare-protected in tube_search_service.dart (cfSites / _fetchCloudflaredPage) — added so the calibrate test's tube-search checks get the same real-tab bypass instead of a plain (CORS-blocked, then Cloudflare-blocked) fetch.
 // is partitioned (CHIPS) + TLS-bound, so replaying it over Dio 403s and the SW-fetch
 // relay (extension partition) also misses it. A fetch inside a real site tab carries
 // the genuine cookie/UA/TLS and passes CF — the same path that already works for MissAV.
@@ -291,7 +347,7 @@ function needsTabRelay(u) {
 // ~30 scrapers ever got a tab. Every non-Cloudflare scraper host now mirrors
 // into its own persistent tab too (Cloudflare ones already get a real,
 // functional relay tab from TAB_RELAY_HOSTS — not repeated here).
-const DISPLAY_HOSTS = ['javdatabase.com', 'jav.guru', 'javhard.net', 'eroasia.org', 'pornolab.net', 'bdsmland.org', 'scat-japan.com', 'japanfemdom.net', 'bukkake-jav.com', 'bodyfluids-jav.com', 'javgg.net', 'javhdporn.net', 'bestjavporn.com', 'javspanking.com', 'rinryu-shop.com', 'javhd.com', 'javmodel.com', 'xvideos.com', 'xhamster.com', 'xnxx.com', 'tnaflix.com', 'bdsmstreak.com'];
+const DISPLAY_HOSTS = ['javdatabase.com', 'jav.guru', 'javhard.net', 'eroasia.org', 'pornolab.net', 'scat-japan.com', 'japanfemdom.net', 'bukkake-jav.com', 'bodyfluids-jav.com', 'javgg.net', 'javhdporn.net', 'bestjavporn.com', 'javspanking.com', 'rinryu-shop.com', 'javhd.com', 'javmodel.com', 'xvideos.com', 'xhamster.com', 'xnxx.com', 'tnaflix.com', 'bdsmstreak.com'];
 function isManagedHost(u) {
   try {
     const h = new URL(u).hostname.replace(/^www\./, '');
@@ -596,14 +652,65 @@ function waitTabComplete(tabId, timeoutMs) {
   });
 }
 
+// #2405 A CALL INTO A TAB CAN STAY WITHOUT AN ANSWER FOR EVER, AND IT GIVES NO ERROR.
+// Measured 2026-12-26: the JavLibrary relay tab answered at 18:30 and never again from 20:22.
+// The read of the page had no time limit, so the job never ended, and the queue of that site
+// (withOriginLock) stood still behind it: 25 of 26 films got no JavLibrary page until a new tab
+// was made at 20:47. Rules now:
+//  - every call into a tab has a time limit;
+//  - an IDLE relay tab must answer a one-line script before it is used again. No answer, or the
+//    browser says "discarded" / "frozen": a new tab is made first, then the old one is closed;
+//  - a tab that answered NO read in a whole job, or whose job hit the hard limit, is replaced
+//    before the next job;
+//  - a script ERROR is not a dead tab (an error page, a Cloudflare check): that tab stays as it
+//    is, so the user can still look at what went wrong (#1616);
+//  - the user's own tab is never closed.
+// `let`, not `const`: the test (test/extension/relay_tab_no_answer_2405.mjs) makes them short.
+let TAB_PING_MS = 2500;    // an idle tab must answer a one-line script within this time
+let TAB_READ_MS = 4000;    // one read of the page; no answer = try again until the deadline
+let USER_TAB_MS = 20000;   // one fetch inside the user's own tab
+let NAV_CLEAR_MS = 28000;  // #1435 time for Cloudflare's check to clear
+let NAV_STEP_MS = 1000;    // the wait between two reads of the page
+let RELAY_JOB_MS = 70000;  // one whole job (ping 2.5 s + new tab 25 s + page 40 s); Kuraya waits 75 s
+const NO_ANSWER = { noAnswer: true };
+const relayTabSuspect = {}; // origin -> tabId that gave no answer in its last job
+function answerWithin(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(NO_ANSWER), ms);
+    Promise.resolve(promise).then(
+      (v) => { clearTimeout(timer); resolve(v); },
+      (e) => { clearTimeout(timer); reject(e); });
+  });
+}
+// 'ok' | 'asleep' | 'no answer'. injectImmediately: the one-line script also runs while a page
+// loads, so a slow page is never taken for a dead tab.
+async function relayTabState(tabId, t) {
+  if (t && (t.discarded || t.frozen)) return 'asleep';
+  try {
+    const r = await answerWithin(chrome.scripting.executeScript({
+      target: { tabId }, injectImmediately: true, func: () => true,
+    }), TAB_PING_MS);
+    if (r === NO_ANSWER) return 'no answer';
+  } catch (e) { /* an error page or no access: the tab is there and stays (#1616) */ }
+  return 'ok';
+}
+
 async function ensureRelayTab(origin) {
   await loadRelayState(); // #1400 reuse the persisted per-origin tab across SW restarts
   const have = relayTabs[origin];
+  let deadTab = null; // #2405 closed AFTER the new tab is in: they share one window
   if (have != null) {
     try {
       const t = await chrome.tabs.get(have);
-      if (t) { log('[ensureRelayTab]', origin, 'reusing existing relay tab', have, 'url', t.url); return have; }
-    } catch (e) { delete relayTabs[origin]; }
+      if (t) {
+        const state = relayTabSuspect[origin] === have ? 'no answer in its last job' : await relayTabState(have, t);
+        if (state === 'ok') { log('[ensureRelayTab]', origin, 'reusing existing relay tab', have, 'url', t.url); return have; }
+        log('[ensureRelayTab]', '#2405', origin, 'relay tab', have, 'is not used again (' + state + '): a new tab is made, then this one is closed');
+        deadTab = have;
+      }
+    } catch (e) {}
+    delete relayTabs[origin];
+    delete relayTabSuspect[origin];
   }
   if (relayTabCreating[origin]) { log('[ensureRelayTab]', origin, '#1617-style dedup-race guard hit, waiting on in-flight creation'); return relayTabCreating[origin]; }
   relayTabCreating[origin] = (async () => {
@@ -618,6 +725,7 @@ async function ensureRelayTab(origin) {
     relayTabs[origin] = tab.id;
     dropBlankTab();
     log('[ensureRelayTab]', origin, 'created new relay tab', tab.id, 'in window', winId);
+    if (deadTab != null) { try { await chrome.tabs.remove(deadTab); } catch (e) {} } // #2405
     if (groupId != null) { try { await chrome.tabs.group({ tabIds: [tab.id], groupId }); } catch (e) {} }
     await saveRelayState(); // #1400
     await waitTabComplete(tab.id, 25000); // let it load + pass the JS challenge
@@ -636,7 +744,7 @@ async function findUserTab(origin) {
     if (host.indexOf('www.') === 0) host = host.slice(4);
     const tabs = await chrome.tabs.query({ url: ['*://' + host + '/*', '*://*.' + host + '/*'] });
     const mine = relayTabs[origin];
-    const usable = (tabs || []).filter((t) => t.id !== mine);
+    const usable = (tabs || []).filter((t) => t.id !== mine && !t.discarded && !t.frozen); // #2405 not a tab that sleeps
     return usable.length ? usable[0].id : null;
   } catch (e) { return null; }
 }
@@ -661,13 +769,14 @@ function looksLikeChallengeHtml(title, html) {
 
 async function readRenderedHtml(tabId) {
   try {
-    const results = await chrome.scripting.executeScript({
+    const results = await answerWithin(chrome.scripting.executeScript({
       target: { tabId },
       func: () => ({
         title: document.title || '',
         html: document.documentElement ? document.documentElement.outerHTML : '',
       }),
-    });
+    }), TAB_READ_MS);
+    if (results === NO_ANSWER) return { title: '', html: '', noAnswer: true }; // #2405 try again until the deadline
     const r = results && results[0] && results[0].result;
     return r || { title: '', html: '' };
   } catch (e) { return { title: '', html: '' }; }
@@ -676,22 +785,38 @@ async function readRenderedHtml(tabId) {
 // #1392 Navigate our dedicated tab to the exact URL and read the rendered HTML
 // once Cloudflare has cleared. A top-level navigation RUNS the JS challenge
 // (a fetch does not), so this works with NO user tab open.
+// #2386 XCITY answers a visitor that did not run its script with a page that says
+// "To search, please enable JavaScript and cookies". The script of that page then sets
+// the site's own cookie and reloads. That first page holds no data: wait for the reload.
+function isScriptGatePage(url, html) {
+  try {
+    const h = new URL(url).hostname;
+    if (!(h === 'xcity.jp' || h.endsWith('.xcity.jp'))) return false;
+  } catch (e) { return false; }
+  return (html || '').indexOf('To search, please enable JavaScript and cookies') !== -1;
+}
+
 async function navReadLoop(tabId, url) {
   // #1435 the CF page loads fast (waitTabComplete returns), then its JS challenge
   // runs and redirects — THAT is the slow part. JavLibrary often needs >15s, so
   // the old 15s budget gave up early (returned empty while Dart still waited).
   // 12s to load + 28s to clear = 40s worst case, under Dart's 45s relay budget.
   await waitTabComplete(tabId, 12000);
-  const deadline = Date.now() + 28000;
+  const deadline = Date.now() + NAV_CLEAR_MS;
   let last = { title: '', html: '' };
+  let answered = 0, silent = 0; // #2405
   while (Date.now() < deadline) {
     last = await readRenderedHtml(tabId);
-    if (last.html && last.html.length > 800 && !looksLikeChallengeHtml(last.title, last.html)) {
+    if (last.noAnswer) silent++; else answered++;
+    if (last.html && last.html.length > 800 && !looksLikeChallengeHtml(last.title, last.html) &&
+        !isScriptGatePage(url, last.html)) {
       return { status: 200, html: last.html };
     }
-    await new Promise((r) => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, NAV_STEP_MS));
   }
-  return { status: 0, html: (last && last.html) || '' };
+  // #2405 a tab that answered NO read in the whole job is replaced before the next job
+  if (answered === 0 && silent > 0) log('[relay]', '#2405 tab', tabId, 'answered none of', silent, 'reads of', url);
+  return { status: 0, html: (last && last.html) || '', silent: answered === 0 && silent > 0 };
 }
 
 // #1393 Serialize relay work PER ORIGIN. A bulk scrape enqueues dozens of jobs
@@ -709,7 +834,14 @@ function withOriginLock(origin, fn) {
 
 async function tabRelayFetch(url) {
   const origin = new URL(url).origin;
-  return withOriginLock(origin, () => _tabRelayFetchImpl(url, origin));
+  return withOriginLock(origin, async () => {
+    const r = await answerWithin(_tabRelayFetchImpl(url, origin), RELAY_JOB_MS);
+    if (r !== NO_ANSWER) return r;
+    // #2405 whatever the cause: the job ends, the next job of this site runs, and it gets a new tab
+    if (relayTabs[origin] != null) relayTabSuspect[origin] = relayTabs[origin];
+    log('[relay]', '#2405', origin, 'job stopped after', Math.round(RELAY_JOB_MS / 1000), 's without an answer:', url, '- the next job gets a new tab');
+    return { status: 0, html: '' };
+  });
 }
 
 async function _tabRelayFetchImpl(url, origin) {
@@ -718,7 +850,7 @@ async function _tabRelayFetchImpl(url, origin) {
   const userTab = await findUserTab(origin);
   if (userTab != null) {
     try {
-      const results = await chrome.scripting.executeScript({
+      const results = await answerWithin(chrome.scripting.executeScript({
         target: { tabId: userTab },
         args: [url],
         func: async (u) => {
@@ -727,8 +859,9 @@ async function _tabRelayFetchImpl(url, origin) {
             return { status: r.status, html: await r.text() };
           } catch (e) { return { status: 0, html: '', err: String(e) }; }
         },
-      });
-      const r = results && results[0] && results[0].result;
+      }), USER_TAB_MS);
+      if (results === NO_ANSWER) log('[relay]', '#2405 the user tab', userTab, 'gave no answer for', url, '- the relay tab is used (the user tab is not touched)');
+      const r = results === NO_ANSWER ? null : (results && results[0] && results[0].result);
       if (r && r.status === 200 && r.html && !looksLikeChallengeHtml('', r.html)) {
         return { status: 200, html: r.html };
       }
@@ -747,6 +880,7 @@ async function _tabRelayFetchImpl(url, origin) {
     catch (e2) { return { status: 0, html: '' }; }
   }
   const res = await navReadLoop(tabId, url);
+  if (res && res.silent) relayTabSuspect[origin] = tabId; // #2405 replaced before the next job
   // #1394 originally CLOSED the tab here on a failed relay attempt (stuck
   // challenge / hung page / redirect loop); #1615 changed that to resetting
   // it to about:blank instead. the user: "it needs to be so i can see when a

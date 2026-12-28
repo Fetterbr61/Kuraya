@@ -1,7 +1,7 @@
 HOW KURAYA WORKS
 ================
 
-Kuraya 2.0.8-beta.45 (test version) — Where Your Japanese Adult Movies Lives.
+Kuraya 2.0.9-beta.1 (test version) — Where Your Japanese Adult Movies Lives.
 
 This is the complete description of what Kuraya does and how it does it, written for
 users. The newest changes are in CHANGELOG.md. Kuraya is for adults (18+) and for
@@ -14,7 +14,7 @@ publish them. Kuraya does not control those sites. Opening or downloading a link
 your own choice and your own responsibility. You own the files in Kuraya, and you are
 responsible for them and for their legality where you live. Kuraya is not responsible
 for the movies used in Kuraya.
-Kuraya is free software under the MIT licence (the file LICENSE), provided as is, without any warranty.
+Kuraya is free to use. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied, changed or passed on (the file LICENSE). It is provided as is, without any warranty.
 
 
 1. What Kuraya is
@@ -241,6 +241,10 @@ For a movie without English subtitles Kuraya can make them in two steps:
    next to the video. Only if you pick DeepSeek yourself (Settings > Subtitle translator,
    with your own key) is the text sent to DeepSeek (about a few cents per movie); the
    result is then <movie>.DeepSeek.EN.srt. A saved key alone sends nothing.
+   In the background the local AI works in blocks of 10: Whisper transcribes 10 movies,
+   then those 10 are translated with the model loaded once, then the next 10. So the
+   first English subtitles can take a while to appear; a movie that is being worked on
+   is always finished first.
 
 Rules Kuraya always follows:
 - A real English subtitle you already have (downloaded or hand-made) is **never
@@ -286,6 +290,14 @@ Pair the remote once (since 2.0.6). Kuraya answers only devices that are paired:
   2. In the remote: Settings > Pair with Kuraya, type the code, press Pair.
 The PC lists the paired devices there; press the unlink button to remove one.
 An older remote can not pair: install the remote of the same release as Kuraya.
+
+Update the remote. When a newer Kuraya Remote is out, an orange icon shows at the top
+of the remote. Click it to read what is new. On Windows press "Update now": the remote
+downloads the new version, checks it, closes and starts again. The version you had is
+kept in a folder beside it. On Android, download the new app from the release page and
+install it; your settings stay. A remote that runs from a synced folder (Dropbox,
+OneDrive, Google Drive, iCloud Drive) does not update itself: copy its folder to a
+folder that is not synced, and start it from there.
 
 "Find my PC" finds nothing? Windows Firewall blocks it. Setup can open it for you
 (tick "Let the Android remote reach this PC"), or press the shield button in

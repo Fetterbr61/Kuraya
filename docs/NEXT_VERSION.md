@@ -2,4 +2,80 @@
 
 Changes made since the last public release (**2.0.8-beta.45**). They arrive with the next update; this page grows as the work goes on.
 
-- Nothing yet.
+- AI Scene, Similar and Refine now use only the local AI model on this PC, with no paid online AI.
+- AI Scene search words no longer show movies you already own, and no search tab shows movies you deleted.
+- The adult-video word list for translation has 133 more fetish and adult terms, so they are translated the same way every time.
+- The translator's own explanations ("Note: ...", "Or: ...") no longer show inside the English subtitles.
+- Transcribe listens more openly, so whispered lines are caught in the whole movie, not only in parts.
+- A movie downloaded as "-Reducing_Mosaic" is no longer marked as having burned-in subtitles: it only has a reduced mosaic.
+- A new subtitle file is recorded also for a movie marked as burned-in, so the remote no longer says "no subtitle" while the file is there.
+- Transcribe hears whispering better: quiet speech is boosted before Whisper listens, which also stops some invented closing lines.
+- The log names the Whisper model for every movie it transcribes, and a check makes sure Transcribe only ever uses large-v2.
+- Preparing the sound never reads the same drive twice at once any more: the movie Transcribe needs now goes first in the one queue, and the card shows percent and MB as it works.
+- Preparing the sound for Transcribe has its own card in the Task Console, with Stop and Pause.
+- The "Waiting for the graphics card" card and the waiting Translate card say in plain words which job waits, why, who uses the card and that it starts by itself.
+- Translate no longer waits forever for the graphics card when it needs its second model for a few lines: Kuraya swaps its own model instead of waiting for itself.
+- The Translate card shows how far it is: lines done, percent, time left, and its bar fills.
+- Transcribing starts sooner: the sound of the next movies is pulled out ahead of time - when a movie lands, and while the movie before it is transcribed - so the graphics card no longer waits 1-2 minutes per movie. The subtitles are the same.
+- Background translation no longer translates the same movie twice. A movie queued again while it was being translated was done once more from the start; now it is skipped when it already has a real English subtitle.
+- Subtitles in the background now run in blocks of 10 with the local translator: 10 movies are transcribed, then those are translated with the model loaded once, then the next 10. Transcribe and Translate no longer wait for each other on the graphics card, and a movie that is being worked on is always finished first. Whisper starts first; old transcripts waiting for translation do not jump ahead; after each translate round the translate model leaves the graphics card so Whisper runs at full speed.
+- Local genre and sorting work (slots) answers again. The empty "slot model" setting sent no model name to Ollama, so every slot question failed at once; an empty setting now means the main local model (urgent).
+- "Waiting for the graphics card" now names who uses the card: each program with its process number and memory, biggest first, and the Ollama model that is loaded.
+- Texts that showed code such as "${seriesMovies.length}" instead of the number are fixed (Genre review: "Apply to All N Movies", "N genres selected", "Add Genre to ID"; "Copied: ID" after Identify clip).
+- Release notes: on top "What's new since <the last public version>", and a folded list of the changes between the earlier public versions. A CHANGELOG line marked (internal) is left out of every public text (internal).
+- AI Scene has a choice of where to look: Internet, My library or Both. "Both" also shows the movies you have, with a green HAVE mark; a click on one opens its folder.
+- A search word also finds its related words, in every search box: "molested" finds molester, molestation, chikan and 痴漢; "groped" finds groping and fondled.
+- AI Scene first writes down what you asked for (actress and acts, with typos fixed) and shows it above the results.
+- The choice Internet / My library / Both now sits above every search tab (AI Scene, Keywords, Similar, Actress, Maker and Label) and is the same for all of them. "My library" searches your own movies only; "Both" shows the movies you have first, with a green HAVE mark.
+- Keywords and Similar also search the related words on the sites ("molested" also searches "molester"), as AI Scene does.
+- Whispered "please stop" lines that the transcript wrote as "please take a break" are now translated as "please stop".
+- The list of misheard Japanese phrases now grows: after each translation Kuraya collects suspicious lines, every 50 translations they wait for your decision, and a phrase you approve is added and the movies that had it are translated again.
+- The translation word list also matches when the transcript has stray spaces inside a word.
+- Lines that Whisper often writes over moaning (like "please take a break") are now heard again by a second speech model before translation: a real "stop" is kept, everything else is dropped. This replaces the "please stop" rule from beta.52, which turned moaning into "Please stop".
+- The word review can now also mark a line as "remove": it is then heard again in every movie that has it.
+- When the browser helper could not open a movie site four times in a row, Kuraya stopped asking that site for 10 minutes and every movie was reported as "could not reach". Now only the browser helper rests, and FlareSolverr takes over at once.
+- The scraper test says "could not reach the site" instead of "not found" when the site did not answer.
+- Hearing suspect lines again can now be limited to the inbox.
+- AI Scene: searches with many long titles are now sorted completely. Before, a group of long titles could be too much for the local model, and that group was left unsorted.
+- Wrong "please take a break" lines: every form of the line is now heard again before it is translated, also when it is written over two lines. It stays only when the second speech model also hears a break; other words in the same line stay when they were heard.
+- The content filter also understands odd spellings in web titles, so those films are left out of subtitle work and the other places that use the filter.
+- When Kuraya starts, it stops only speech programs that were left over from a crash. Before, it stopped every running Whisper, also one that another program was using.
+- Compressing a movie and making a subtitle from its sound never run at the same time now. The job that comes last waits, a card says why, and it starts by itself. No job is stopped or lost. This also covers the advert cut, the joining of movie parts and the script windows.
+- A search that asks the local AI (AI Scene, Similar, Refine, Western) has a Stop button now, next to Search. The question in work finishes first, and you keep the results found so far. When another program does heavy work on the PC, the search waits before its next question, a line under the search box says why, and it goes on by itself.
+- New Releases, Keywords: a search word found no movie on MissAV, because MissAV changed the form of its movie links. The search reads the new form again (and still the old one). When a page comes but holds no movie link, the log says so.
+- New Releases, Actress: a search for an actress found no movie on MissAV. Kuraya asks MissAV with the right address now, also when you type the two names the other way round, and reads up to 40 of her movies.
+- FlareSolverr can run without Docker. A new setting (Settings, search "FlareSolverr program") takes the path to flaresolverr.exe, the Windows build of FlareSolverr. Kuraya then starts and restarts that program itself, hidden, and closes it when Kuraya closes. With the setting empty everything works as before, with Docker. If the program does not start, Kuraya uses Docker.
+- New licence. Kuraya is no longer under the MIT licence. It is still free to use. It may not be copied, changed or passed on. The installer shows the licence before it installs. The parts made by others keep their own licences.
+- Release builds: the names inside the compiled app are hidden, and a release check stops an upload when a package holds code that can be read. The Remote for Windows carries the licence texts of its video library. Error lines in the log name the kind of error in plain words.
+- Log: when the browser add-on gives no page, the log now says why (status, size and page title).
+- Kuraya Remote: the download for everyone is now built as the public edition, like Kuraya itself (no New Releases). Before, it was built with the full features by mistake.
+- Kuraya Remote: every build now comes with a signed note that says which edition and version it is, and the size and checksum of each file. This prepares the update check in the Remote.
+- Kuraya Remote tells you when a newer Remote is out: an orange icon at the top, with what is new. On Windows, "Update now" downloads it, checks it and starts the new version; the version you had is kept in a folder beside it. On Android the new app is installed by hand for now. A copy in a synced folder (Dropbox, OneDrive) does not update itself.
+- Kuraya Remote has an About window (the info icon at the top): the version, the edition, a check for a newer version, the project page and the licences of the packages it uses.
+- Tube: the related films of a film with a DVD-ID are now films with a DVD-ID too (other films of the same label, and films that match the title). "Other films" above the list shows the ordinary related films. In Kuraya and in Kuraya Remote.
+- Tube: a film you already have shows "Your archive" on top of the list of copies. You choose: play your own file, or play it from a site. The big play button plays your own file first. In Kuraya and in Kuraya Remote.
+- Tube: the big picture of a film is sharper. A film with a DVD-ID shows its official cover; any other film shows the largest picture among its copies. The dark layer over the picture is lighter. In Kuraya and in Kuraya Remote.
+- New Releases, AI Scene: a click on a line in the lower row of earlier searches now puts the text in the search box. Press and hold searches with it at once. Before, a click did nothing you could see.
+- Covers: when the cover of a film is known only by its DVD-ID and DMM has none, Kuraya now also asks the MissAV picture host. More films show a cover.
+- Search: a choice Internet / My library / Both sits above every search tab of New Releases. "My library" searches your own movies only; "Both" shows the movies you have first, with a green HAVE mark. A search word also finds its related words.
+- Search: AI Scene, Similar and Refine use only the local AI model on your PC. A search that asks the local AI has a Stop button, and it waits by itself while another program does heavy work.
+- Search: keyword and actress searches find movies on MissAV again.
+- Subtitles: lines that the speech model invents over moaning ("please take a break") are heard again by a second speech model before translation. Whispering is caught better, and the translator's own notes no longer show in the subtitle.
+- Subtitles in the background are faster: movies run in blocks of 10, the sound is prepared ahead, and no movie is translated twice. The cards show how far a job is and why a job waits.
+- Compressing a movie and making a subtitle never run at the same time. The job that comes last waits and starts by itself.
+- Tube: a film you already have can play from your own archive or from a site. The related films of a film with a DVD-ID are films with a DVD-ID, and the big picture is sharper. In Kuraya and in Kuraya Remote.
+- Kuraya Remote tells you when a newer Remote is out, and it has an About window. The Remote download for everyone is the public edition.
+- FlareSolverr can run without Docker: give Kuraya the path to flaresolverr.exe, and Kuraya starts the program itself.
+- New licence: from version 2.0.9, Kuraya is no longer under the MIT licence. It is still free to use. It may not be copied, changed or passed on. The names inside the compiled app are hidden in release builds.
+- When a page needs the browser add-on and Edge is not open, Kuraya opens Edge by itself (by its full path, never the default browser). Before, this step ran only for a list of sites that was empty, so with Edge closed the page was not fetched.
+- Browser add-on 1.7.27: a site tab that gives no answer no longer stops every later page of that site. Each call into a tab has a time limit, a tab that does not answer is replaced by a new one, and one job ends after 70 seconds at most. Reload the add-on in Edge to get it.
+- Cloudflare: when FlareSolverr cannot solve the check of a site, it is not asked about that site again for 30 minutes. Before, each film waited 60 seconds for the same answer. The browser add-on is still tried.
+- Kuraya Remote pairing: right after Kuraya starts on the PC, a paired phone or tablet could be told "not paired" once, and the PC showed the "pair a device" bar for it. A device paired in that same moment could also remove the earlier devices from the list. Now every call waits until the device list is read.
+- A message with a button (Undo, Open, Copy path, Pair a device, Rescue) goes away by itself again after a few seconds, on the PC and in Kuraya Remote. It stayed on the screen until you pressed its button.
+- Subtitles: the English translation shows one wording for each line. Two choices with a slash ("strange/weird") and extra words in brackets no longer show.
+- Subtitles: the text Kuraya gives the local translation model no longer shows two words with a slash between them, and two entries in the word list give one English wording.
+- Subtitles: the cleaner that takes the translator's notes out of a line changes only a line that holds a note. Before, it also took the space before a question mark out of normal lines, and the last star of a sound written in stars.
+- Subtitles: a spoken line that starts like a note of the translator is kept. Before, a line such as "*kiss* Wait, not yet" was cut at "Wait", and a line with "Correction:" or "the prompt" could be dropped.
+- Subtitles: when the local translation model writes a line with two choices, with words in brackets or with a note, Kuraya gives the line back to the model one time to write it as one clean sentence. The new line is used only when it is clean and adds nothing new. Before, such a line was only cut down by the cleaner.
+
+_Some changes are not listed here until they are released._

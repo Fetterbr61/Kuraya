@@ -44,21 +44,21 @@ Kuraya is **one main app on your Windows PC**, plus **two free remote apps** tha
 <h3>Kuraya</h3>
 <b>The main app</b>
 <p>Runs on your Windows 10/11 PC. For movies that have a DVD-ID in the file name, it fetches covers and info, sorts them into folders, finds duplicates and makes English subtitles. It also plays your movies. <b>Start here.</b></p>
-<a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.45/Kuraya-Setup-2.0.8-beta.45.exe"><img alt="Download the installer" src="https://img.shields.io/badge/Download-Installer-D9432B?style=for-the-badge&logo=windows&logoColor=white"></a>
-<br><sub>or the <a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.45/Kuraya-2.0.8-beta.45-win64.zip">portable .zip</a> (no install)</sub>
+<a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.9-beta.1/Kuraya-Setup-2.0.9-beta.1.exe"><img alt="Download the installer" src="https://img.shields.io/badge/Download-Installer-D9432B?style=for-the-badge&logo=windows&logoColor=white"></a>
+<br><sub>or the <a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.9-beta.1/Kuraya-2.0.9-beta.1-win64.zip">portable .zip</a> (no install)</sub>
 </td>
 <td width="33%" valign="top" align="center">
 <h3>Kuraya Remote</h3>
 <b>For Android</b>
 <p>Streams your movies from the PC to your phone or tablet. Favourites and flags sync back to the PC.</p>
-<a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.45/Kuraya-Remote-2.0.8-beta.45.apk"><img alt="Download the Android app" src="https://img.shields.io/badge/Download-Android%20app-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.9-beta.1/Kuraya-Remote-2.0.9-beta.1.apk"><img alt="Download the Android app" src="https://img.shields.io/badge/Download-Android%20app-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 <br><sub>APK file</sub>
 </td>
 <td width="33%" valign="top" align="center">
 <h3>Kuraya Remote</h3>
 <b>For Windows</b>
 <p>The same remote for a laptop or a second PC. Unzip it anywhere and start <code>Kuraya_Remote.exe</code>. Nothing to install.</p>
-<a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.45/Kuraya-Remote-2.0.8-beta.45-win64.zip"><img alt="Download the Windows remote" src="https://img.shields.io/badge/Download-Windows%20remote-0078D4?style=for-the-badge&logo=windows&logoColor=white"></a>
+<a href="https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.9-beta.1/Kuraya-Remote-2.0.9-beta.1-win64.zip"><img alt="Download the Windows remote" src="https://img.shields.io/badge/Download-Windows%20remote-0078D4?style=for-the-badge&logo=windows&logoColor=white"></a>
 <br><sub>zip file, keep the folder together</sub>
 </td>
 </tr>
@@ -68,13 +68,13 @@ Kuraya is **one main app on your Windows PC**, plus **two free remote apps** tha
 
 **How to start:** 1) install **Kuraya** on the PC that holds your movies. 2) Install a **Remote** on the device where you want to watch. 3) In the remote, let it find your PC (or type its address and port 8080). The PC must be on with Kuraya running. All files in one place: [latest release](https://github.com/Fetterbr61/Kuraya/releases/latest).
 
-<sub>Windows may warn about an unknown publisher the first time: choose *More info*, then *Run anyway*. Version 2.0.8-beta.45 is a test version (beta).</sub>
+<sub>Windows may warn about an unknown publisher the first time: choose *More info*, then *Run anyway*. Version 2.0.9-beta.1 is a test version (beta).</sub>
 
 ### 🔗 Pair the Remote (once)
 
 Kuraya answers only devices that you paired. Do this one time for each phone, tablet or laptop:
 
-🎬 [Watch it in 39 seconds](https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.8-beta.45/Kuraya-Pair-the-Remote.mp4)
+🎬 [Watch it in 39 seconds](https://github.com/Fetterbr61/Kuraya/releases/download/v2.0.9-beta.1/Kuraya-Pair-the-Remote.mp4)
 
 1. Install **Kuraya** on the PC and the **Remote** from the same release. An older Remote can not connect.
 2. On the PC: **Settings > Network > Kuraya Remote > Pair a device**. Kuraya shows a 6-digit code for 2 minutes.
@@ -82,6 +82,14 @@ Kuraya answers only devices that you paired. Do this one time for each phone, ta
 4. Done. The PC lists your paired devices in the same place, and you can remove one there.
 
 Did the code run out? Press *Pair a device* again and type the new code.
+
+### ⬆️ Update the Remote
+
+When a newer Kuraya Remote is out, an **orange icon** shows at the top of the Remote. Click it to read what is new.
+
+- **Windows:** press **Update now**. The Remote downloads the new version, checks it, closes and starts again. The version you had is kept in a folder beside it.
+- **Android:** download the new app from the release page and install it. Your settings stay.
+- A Remote that runs from a synced folder (Dropbox, OneDrive, Google Drive, iCloud Drive) does not update itself. Copy its folder to a folder that is not synced, and start it from there.
 
 ### 🌍 Use the Remote away from home
 
@@ -227,6 +235,9 @@ the way. Sort, change the grid size and play straight away in Kuraya's own playe
 ### 🌐 It searches the video sites for you
 The **Tube browser** searches several video sites in one go, shows the results as one
 grid and plays what you pick in Kuraya's own player — no site-hopping, no pop-ups.
+A film you already have shows **Your archive** on top of its list of copies: play your own
+file, or play it from a site. The related films of a film with a DVD-ID are films with a
+DVD-ID too; **Other films** shows the rest.
 
 ### 📱 It comes with you
 The free **Kuraya-Remote** app (Android and Windows) streams your own collection to any
@@ -378,4 +389,4 @@ library of 20,000+ films, but you may meet bugs. Found one? Open an issue with t
 ---
 
 <p align="center"><sub>For adults (18+) only. Kuraya manages files you own. It hosts no video and provides no video content.
-Kuraya is free software under the <a href="LICENSE">MIT licence</a>, provided as is, without any warranty.</sub></p>
+Kuraya is free to use. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied, changed or passed on: see the <a href="LICENSE">licence</a>. It is provided as is, without any warranty.</sub></p>
