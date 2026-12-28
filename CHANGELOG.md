@@ -14,6 +14,7 @@ The public versions of Kuraya, newest first. Each version lists what changed sin
 - Tube: a film you already have can play from your own archive or from a site. The related films of a film with a DVD-ID are films with a DVD-ID, and the big picture is sharper. In Kuraya and in Kuraya Remote.
 - Kuraya Remote tells you when a newer Remote is out, and it has an About window. The Remote download for everyone is the public edition.
 - FlareSolverr can run without Docker: give Kuraya the path to flaresolverr.exe, and Kuraya starts the program itself.
+- The licence now also says that nobody may ask another person, a tool or a program to read, copy or change the code of Kuraya for them.
 - New licence: from version 2.0.9, Kuraya is no longer under the MIT licence. It is still free to use. It may not be copied, changed or passed on. The names inside the compiled app are hidden in release builds.
 - When a page needs the browser add-on and Edge is not open, Kuraya opens Edge by itself (by its full path, never the default browser). Before, this step ran only for a list of sites that was empty, so with Edge closed the page was not fetched.
 - Browser add-on 1.7.27: a site tab that gives no answer no longer stops every later page of that site. Each call into a tab has a time limit, a tab that does not answer is replaced by a new one, and one job ends after 70 seconds at most. Reload the add-on in Edge to get it.

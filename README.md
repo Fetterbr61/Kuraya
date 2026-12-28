@@ -389,4 +389,4 @@ library of 20,000+ films, but you may meet bugs. Found one? Open an issue with t
 ---
 
 <p align="center"><sub>For adults (18+) only. Kuraya manages files you own. It hosts no video and provides no video content.
-Kuraya is free to use. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied, changed or passed on: see the <a href="LICENSE">licence</a>. It is provided as is, without any warranty.</sub></p>
+Kuraya is free to use. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied, changed or passed on: see the <a href="LICENSE">licence</a>. Asking another person, a tool or an AI system to do it for you is not allowed either. It is provided as is, without any warranty.</sub></p>
