@@ -4,6 +4,11 @@ The public versions of Kuraya, newest first. Each version lists what changed sin
 
 ---
 
+## 2.0.10-beta.1 — 2026-12-28
+- The licence now says that Kuraya is free for personal use only. Commercial use is not allowed without written permission.
+- The licence now says that you alone are responsible for how you use Kuraya and for what you open, get or keep with it. Kuraya is not responsible for it.
+- Kuraya and Kuraya Remote: the About window, and the first-start setup of Kuraya, show the same two points: free for personal use, and you are responsible for your own use.
+
 ## 2.0.9-beta.1 — 2026-12-26
 - Search: a choice Internet / My library / Both sits above every search tab of New Releases. "My library" searches your own movies only; "Both" shows the movies you have first, with a green HAVE mark. A search word also finds its related words.
 - Search: AI Scene, Similar and Refine use only the local AI model on your PC. A search that asks the local AI has a Stop button, and it waits by itself while another program does heavy work.

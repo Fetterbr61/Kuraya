@@ -6,7 +6,9 @@ This is the complete description of what Kuraya does and how it does it, written
 users. The newest changes are in CHANGELOG.md. Kuraya is for adults (18+) and for
 managing a collection you own.
 
-Kuraya is free to use. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied,
+You are responsible for how you use Kuraya and for the files you keep in it. Kuraya is not responsible for the movies used in Kuraya, for what users do with Kuraya, or for what they download with it.
+
+Kuraya is free for personal use; commercial use is not allowed. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied,
 changed or passed on (the file LICENSE). It is provided as is, without any warranty.
 
 ---

@@ -1,7 +1,7 @@
 HOW KURAYA WORKS
 ================
 
-Kuraya 2.0.9-beta.1 (test version) — Where Your Japanese Adult Movies Lives.
+Kuraya 2.0.10-beta.1 (test version) — Where Your Japanese Adult Movies Lives.
 
 This is the complete description of what Kuraya does and how it does it, written for
 users. The newest changes are in CHANGELOG.md. Kuraya is for adults (18+) and for
@@ -13,8 +13,8 @@ example in the series or multi-movie dialog) come from public websites that alre
 publish them. Kuraya does not control those sites. Opening or downloading a link is
 your own choice and your own responsibility. You own the files in Kuraya, and you are
 responsible for them and for their legality where you live. Kuraya is not responsible
-for the movies used in Kuraya.
-Kuraya is free to use. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied, changed or passed on (the file LICENSE). It is provided as is, without any warranty.
+for the movies used in Kuraya, for what users do with Kuraya, or for what they download with it.
+Kuraya is free for personal use; commercial use is not allowed. From version 2.0.9, Kuraya is no longer under the MIT licence. It may not be copied, changed or passed on (the file LICENSE). It is provided as is, without any warranty.
 
 
 1. What Kuraya is
